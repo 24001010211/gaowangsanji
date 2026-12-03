@@ -1,160 +1,99 @@
 /*
  * 张凯悦 24001010211
- * 2026-11-30
- * api.js - 模拟接口层（读取本地 JSON）
+ * 2026-12-03
+ * api.js - 前端接口层（调用服务端 /api/xxx 路由）
  */
 
 (function (Zhang) {
     'use strict';
 
-    var basePath = (function () {
-        var scripts = document.getElementsByTagName('script');
-        for (var i = 0; i < scripts.length; i++) {
-            if (scripts[i].src.indexOf('api.js') !== -1) {
-                return scripts[i].src.replace(/js\/api\.js.*$/, 'data/');
-            }
-        }
-        return './data/';
-    })();
+    var API_BASE = '/api';
 
-    function zkyFetchJSON(file) {
-        return fetch(basePath + file)
-            .then(function (res) {
-                if (!res.ok) throw new Error('Network error');
-                return res.json();
-            })
+    function zkyFetch(path, options) {
+        var opts = options || {};
+        if (opts.body) {
+            opts.headers = Object.assign({ 'Content-Type': 'application/json' }, opts.headers || {});
+            opts.body = JSON.stringify(opts.body);
+        }
+        return fetch(API_BASE + path, opts)
+            .then(function (res) { return res.json(); })
             .catch(function (err) {
-                console.error('[API] Failed to load', file, err);
+                console.error('[API]', path, err);
                 return { zhang_code: 500, zhang_msg: err.message, zhang_data: null };
             });
     }
 
+    function zkyBuildQuery(params) {
+        if (!params) return '';
+        var parts = [];
+        for (var k in params) {
+            if (params[k] !== undefined && params[k] !== null && params[k] !== '') {
+                parts.push(encodeURIComponent(k) + '=' + encodeURIComponent(params[k]));
+            }
+        }
+        return parts.length ? '?' + parts.join('&') : '';
+    }
+
     Zhang.API = {
         getNotes: function (params) {
-            return zkyFetchJSON('notes.json').then(function (res) {
-                var list = res.zhang_data ? res.zhang_data.list : [];
-                if (params && params.category && params.category !== '推荐') {
-                    list = list.filter(function (n) { return n.category === params.category; });
-                }
-                if (params && params.keyword) {
-                    var kw = params.keyword.toLowerCase();
-                    list = list.filter(function (n) {
-                        return n.title.toLowerCase().indexOf(kw) !== -1 ||
-                            n.author.toLowerCase().indexOf(kw) !== -1;
-                    });
-                }
-                return { zhang_code: 200, zhang_msg: 'success', zhang_data: { list: list, total: list.length } };
-            });
+            var qs = {};
+            if (params && params.category && params.category !== '推荐') qs.category = params.category;
+            if (params && params.keyword) qs.keyword = params.keyword;
+            return zkyFetch('/notes' + zkyBuildQuery(qs));
         },
 
         getNoteDetail: function (id) {
-            var noteId = Number(id) || id;
-            return Promise.all([
-                zkyFetchJSON('notes.json'),
-                zkyFetchJSON('note-detail.json')
-            ]).then(function (results) {
-                var notesRes = results[0];
-                var detailRes = results[1];
-                var baseNote = null;
-                var detailNote = null;
-
-                if (notesRes.zhang_data && notesRes.zhang_data.list) {
-                    baseNote = notesRes.zhang_data.list.find(function (n) { return n.id === noteId; });
-                }
-                if (detailRes.zhang_data && Array.isArray(detailRes.zhang_data)) {
-                    detailNote = detailRes.zhang_data.find(function (d) { return d.id === noteId; });
-                } else if (detailRes.zhang_data && detailRes.zhang_data.id === noteId) {
-                    detailNote = detailRes.zhang_data;
-                }
-
-                if (!baseNote && !detailNote) {
-                    return { zhang_code: 404, zhang_msg: '笔记不存在', zhang_data: null };
-                }
-
-                var merged = Object.assign({}, baseNote || {}, detailNote || {});
-                return { zhang_code: 200, zhang_msg: 'success', zhang_data: merged };
-            });
+            return zkyFetch('/notes/detail?id=' + encodeURIComponent(id));
         },
 
         getRedNotes: function (params) {
-            return zkyFetchJSON('red-notes.json').then(function (res) {
-                var list = res.zhang_data ? res.zhang_data.list : [];
-                if (params && params.category && params.category !== '推荐') {
-                    list = list.filter(function (n) { return n.category === params.category; });
-                }
-                if (params && params.keyword) {
-                    var kw = params.keyword.toLowerCase();
-                    list = list.filter(function (n) {
-                        return n.title.toLowerCase().indexOf(kw) !== -1 ||
-                            n.author.toLowerCase().indexOf(kw) !== -1;
-                    });
-                }
-                return { zhang_code: 200, zhang_msg: 'success', zhang_data: { list: list, total: list.length } };
-            });
+            var qs = {};
+            if (params && params.category && params.category !== '推荐') qs.category = params.category;
+            return zkyFetch('/red/notes' + zkyBuildQuery(qs));
         },
 
         getLives: function (params) {
-            return zkyFetchJSON('lives.json').then(function (res) {
-                var list = res.zhang_data ? res.zhang_data.list : [];
-                if (params && params.category && params.category !== '推荐') {
-                    list = list.filter(function (l) { return l.category === params.category; });
-                }
-                return { zhang_code: 200, zhang_msg: 'success', zhang_data: { list: list, total: list.length } };
-            });
+            var qs = {};
+            if (params && params.category && params.category !== '推荐') qs.category = params.category;
+            return zkyFetch('/lives' + zkyBuildQuery(qs));
         },
 
         getNotifications: function (group) {
-            return zkyFetchJSON('notifications.json').then(function (res) {
-                var list = res.zhang_data ? res.zhang_data.list : [];
-                if (group) {
-                    list = list.filter(function (n) { return n.group === group; });
-                }
-                return { zhang_code: 200, zhang_msg: 'success', zhang_data: { list: list, total: list.length } };
-            });
+            var qs = group ? { group: group } : {};
+            return zkyFetch('/notifications' + zkyBuildQuery(qs));
         },
 
         getMessages: function () {
-            return zkyFetchJSON('messages.json');
+            return zkyFetch('/messages');
         },
 
         searchNotes: function (keyword) {
-            return Zhang.API.getNotes({ keyword: keyword });
+            return zkyFetch('/search?kw=' + encodeURIComponent(keyword || ''));
         },
 
         login: function (username, password) {
-            return zkyFetchJSON('users.json').then(function (res) {
-                var users = res.zhang_data ? res.zhang_data.allUsers : [];
-                var found = users.find(function (u) {
-                    return u.userName === username && u.password === password;
-                });
-                if (found) {
-                    var token = 'zhang_token_' + Date.now();
-                    Zhang.setStorage('zhang_token', token);
-                    Zhang.setStorage('zhang_currentUser', found);
-                    return { zhang_code: 200, zhang_msg: '登录成功', zhang_data: { token: token, user: found } };
+            return zkyFetch('/login', {
+                method: 'POST',
+                body: { username: username, password: password }
+            }).then(function (res) {
+                if (res.zhang_code === 200) {
+                    Zhang.setStorage('zhang_token', res.zhang_data.token);
+                    Zhang.setStorage('zhang_currentUser', res.zhang_data.user);
                 }
-                return { zhang_code: 401, zhang_msg: '用户名或密码错误', zhang_data: null };
+                return res;
             });
         },
 
         register: function (username, password) {
-            return zkyFetchJSON('users.json').then(function (res) {
-                var users = res.zhang_data ? res.zhang_data.allUsers : [];
-                var exists = users.find(function (u) { return u.userName === username; });
-                if (exists) {
-                    return { zhang_code: 400, zhang_msg: '用户名已被注册', zhang_data: null };
+            return zkyFetch('/register', {
+                method: 'POST',
+                body: { username: username, password: password }
+            }).then(function (res) {
+                if (res.zhang_code === 200) {
+                    Zhang.setStorage('zhang_token', res.zhang_data.token);
+                    Zhang.setStorage('zhang_currentUser', res.zhang_data.user);
                 }
-                var newUser = {
-                    id: 'user_' + Date.now(),
-                    userName: username,
-                    avatar: '',
-                    password: password
-                };
-                users.push(newUser);
-                var token = 'zhang_token_' + Date.now();
-                Zhang.setStorage('zhang_token', token);
-                Zhang.setStorage('zhang_currentUser', newUser);
-                return { zhang_code: 200, zhang_msg: '注册成功', zhang_data: { token: token, user: newUser } };
+                return res;
             });
         },
 
