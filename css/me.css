@@ -1,0 +1,135 @@
+/*
+ * 张凯悦 24001010211
+ * 2026-11-30
+ * 我的页面专属样式
+ */
+
+.ZhangPageMe {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    padding-top: 20px;
+    display: flex;
+    flex-direction: column;
+    animation: zhangFadeIn 0.3s ease;
+}
+
+.ZhangMeTopSearch {
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto 40px;
+}
+
+.ZhangMeProfileHeader {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    margin-bottom: 40px;
+    padding: 0 20px;
+}
+
+.ZhangMeAvatarWrapper {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 3px solid rgba(255,255,255,0.05);
+    flex-shrink: 0;
+    background-color: #333;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+.ZhangMeAvatarWrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.ZhangMeInfo {
+    flex: 1;
+}
+
+.ZhangMeName {
+    font-size: 26px;
+    font-weight: bold;
+    color: #fff;
+    margin-bottom: 8px;
+}
+
+.ZhangMeId {
+    font-size: 14px;
+    color: #888;
+    margin-bottom: 12px;
+}
+
+.ZhangMeBio {
+    font-size: 14px;
+    color: #aaa;
+    margin-bottom: 20px;
+}
+
+.ZhangMeStats {
+    display: flex;
+    gap: 24px;
+    font-size: 14px;
+    color: #888;
+}
+.ZhangMeStats span {
+    color: #fff;
+    font-weight: bold;
+    margin-right: 4px;
+    font-size: 16px;
+}
+
+.ZhangMeTabs {
+    display: flex;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    margin-bottom: 30px;
+    padding: 0 20px;
+}
+
+.ZhangMeTab {
+    padding: 14px 0;
+    margin-right: 50px;
+    font-size: 16px;
+    color: #888;
+    cursor: pointer;
+    position: relative;
+    font-weight: 500;
+}
+.ZhangMeTab:hover { color: #ccc; }
+.ZhangMeTab.active {
+    color: #fff;
+    font-weight: bold;
+}
+.ZhangMeTab.active::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 30px;
+    height: 3px;
+    background-color: #ff2442;
+    border-radius: 2px;
+}
+
+.ZhangMeContent {
+    width: 100%;
+    min-height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+
+.ZhangMeEmptyIcon {
+    width: 90px;
+    height: 90px;
+    margin-bottom: 16px;
+    color: #333;
+    fill: #333;
+}
+.ZhangMeEmptyText {
+    color: #666;
+    font-size: 14px;
+}

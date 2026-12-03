@@ -1,0 +1,150 @@
+/*
+ * 张凯悦 24001010211
+ * 2026-11-30
+ * 通知页面专属样式
+ */
+
+.ZhangPageNotify {
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+    padding-top: 20px;
+    display: flex;
+    flex-direction: column;
+    animation: zhangFadeIn 0.3s ease;
+}
+
+.ZhangNotifySearchBar {
+    background-color: #262626;
+    border-radius: 24px;
+    display: flex;
+    align-items: center;
+    padding: 10px 20px;
+    margin-bottom: 24px;
+    width: 100%;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+}
+.ZhangNotifySearchBar svg {
+    width: 20px;
+    height: 20px;
+    fill: #888;
+    margin-right: 12px;
+}
+.ZhangNotifySearchBar input {
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #fff;
+    flex: 1;
+    font-size: 15px;
+}
+.ZhangNotifySearchBar input::placeholder {
+    color: #888;
+}
+
+.ZhangNotifyTabsContainer {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 30px;
+}
+.ZhangNotifyTabs {
+    display: flex;
+    gap: 16px;
+}
+.ZhangNotifyTab {
+    padding: 8px 20px;
+    font-size: 15px;
+    color: #aaa;
+    cursor: pointer;
+    border-radius: 20px;
+    transition: all 0.2s;
+    user-select: none;
+}
+.ZhangNotifyTab:hover {
+    color: #fff;
+}
+.ZhangNotifyTab.active {
+    background-color: #262626;
+    color: #fff;
+    font-weight: bold;
+}
+
+.ZhangNotifyList {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    padding: 0 10px;
+}
+.ZhangNotifyItem {
+    display: flex;
+    align-items: center;
+    padding: 16px 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+.ZhangNotifyItem:hover {
+    background-color: rgba(255, 255, 255, 0.03);
+    border-radius: 12px;
+}
+.ZhangNotifyAvatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background-color: #333;
+    margin-right: 14px;
+    flex-shrink: 0;
+    overflow: hidden;
+}
+.ZhangNotifyAvatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.ZhangNotifyBody {
+    flex: 1;
+    min-width: 0;
+}
+
+.ZhangNotifyContent {
+    flex: 1;
+    min-width: 0;
+}
+.ZhangNotifyHeader {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 4px;
+}
+.ZhangNotifyName {
+    font-size: 15px;
+    color: #e6e6e6;
+    font-weight: 500;
+}
+.ZhangNotifyAction {
+    font-size: 14px;
+    color: #888;
+}
+.ZhangNotifyText {
+    font-size: 14px;
+    color: #b0b0b0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-bottom: 4px;
+}
+.ZhangNotifyTime {
+    font-size: 12px;
+    color: #666;
+}
+.ZhangNotifyThumb {
+    width: 50px;
+    height: 50px;
+    border-radius: 6px;
+    background-color: #262626;
+    margin-left: 16px;
+    flex-shrink: 0;
+    object-fit: cover;
+}

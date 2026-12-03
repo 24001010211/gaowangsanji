@@ -1,0 +1,85 @@
+<!--
+  张凯悦 24001010211 三级项目 - 消息页
+  100%还原原始三级项目.html消息页结构，仅类名加zhang-前缀
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>24001010211 张凯悦 三级项目报告 - 消息</title>
+    <link rel="stylesheet" href="../nfont/iconfont.css">
+    <link rel="stylesheet" href="../css/common.css">
+</head>
+<body class="zhang-body">
+
+    <div class="zhang-app-container">
+        <aside class="zhang-sidebar">
+            <div class="zhang-logo-area" onclick="location.href='../index.html'">
+                <span class="zhang-logo-icon">小红书</span>
+            </div>
+            <ul class="zhang-nav-menu">
+                <li class="zhang-nav-item" onclick="location.href='../index.html'"><i class="iconfont icon-shouye"></i>首页</li>
+                <li class="zhang-nav-item" onclick="location.href='diandian.html'"><i class="iconfont icon-comment-v2"></i>点点 <span class="zhang-ai-tag">ai</span></li>
+                <li class="zhang-nav-item" onclick="location.href='red.html'"><i class="iconfont icon-wo"></i>RED</li>
+                <li class="zhang-nav-item" onclick="location.href='live.html'"><i class="iconfont icon-zhibo"></i>直播</li>
+                <li class="zhang-nav-item" onclick="location.href='publish.html'"><i class="iconfont icon-fabu"></i>发布</li>
+                <li class="zhang-nav-item" onclick="location.href='notify.html'"><i class="iconfont icon-tongzhi"></i>通知</li>
+                <li class="zhang-nav-item active"><i class="iconfont icon-xiaoxi"></i>消息</li>
+                <li class="zhang-nav-item" onclick="location.href='me.html'"><i class="iconfont icon-wo"></i>我</li>
+            </ul>
+            <div class="zhang-sidebar-bottom">
+                <li class="zhang-nav-item" style="font-size: 14px; color: #aaa;"><i class="iconfont icon-gengduo"></i>更多</li>
+                <li class="zhang-nav-item" style="font-size: 14px; color: #aaa;"><i class="iconfont icon-guanyu"></i>关于我们</li>
+            </div>
+        </aside>
+
+        <main class="zhang-main-content">
+            <div class="zhang-page-view zhang-page-message active">
+                <div class="zhang-msg-sidebar">
+                    <header><div class="zhang-msg-sidebar-header">消息</div></header>
+                    <div class="zhang-msg-list">
+                        <div class="zhang-msg-item active">
+                            <div class="zhang-msg-item-avatar" style="background-image: url('../img/10.png');"></div>
+                            <div class="zhang-msg-item-info">
+                                <div class="zhang-msg-item-name">抓一只小蓝</div>
+                                <div class="zhang-msg-item-text">这件衣服有链接吗？</div>
+                            </div>
+                            <div class="zhang-msg-item-time">14:20</div>
+                        </div>
+                        <div class="zhang-msg-item">
+                            <div class="zhang-msg-item-avatar" style="background-image: url('../img/7.png');"></div>
+                            <div class="zhang-msg-item-info">
+                                <div class="zhang-msg-item-name">阿黛</div>
+                                <div class="zhang-msg-item-text">好的，谢谢啦~</div>
+                            </div>
+                            <div class="zhang-msg-item-time">昨天</div>
+                        </div>
+                        <div class="zhang-msg-item">
+                            <div class="zhang-msg-item-avatar" style="background-image: url('../img/8.png');"></div>
+                            <div class="zhang-msg-item-info">
+                                <div class="zhang-msg-item-name">爱穿搭的喵</div>
+                                <div class="zhang-msg-item-text">[图片]</div>
+                            </div>
+                            <div class="zhang-msg-item-time">星期一</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="zhang-msg-main">
+                    <svg class="zhang-msg-empty-icon" viewBox="0 0 24 24"><path d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.5 16c-.83 0-1.5-.67-1.5-1.5S5.67 13 6.5 13s1.5.67 1.5 1.5S7.33 16 6.5 16zm11 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM5 11l1.5-4.5h11L19 11H5z"/></svg>
+                    <div class="zhang-msg-empty-text">点击消息开启会话</div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <nav class="zhang-bottom-nav">
+        <div class="zhang-bottom-nav-item" onclick="location.href='../index.html'"><svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>首页</div>
+        <div class="zhang-bottom-nav-item" onclick="location.href='red.html'"><svg viewBox="0 0 24 24"><path d="M19 6h-2c0-2.76-2.24-5-5-5S7 3.24 7 6H5c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-7-3c1.66 0 3 1.34 3 3H9c0-1.66 1.34-3 3-3zm7 17H5V8h14v12z"/></svg>购物</div>
+        <div class="zhang-bottom-nav-item" onclick="location.href='publish.html'"><svg viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>发布</div>
+        <div class="zhang-bottom-nav-item active"><svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H6l-2 2V4h16v12z"/></svg>消息</div>
+        <div class="zhang-bottom-nav-item" onclick="location.href='me.html'"><svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>我</div>
+    </nav>
+</body>
+</html>

@@ -1,0 +1,79 @@
+{
+    "zhang_code": 200,
+    "zhang_msg": "success",
+    "zhang_data": {
+        "list": [
+            {
+                "id": 1,
+                "group": "comments",
+                "userName": "抓一只小蓝",
+                "userAvatar": "./img/10.png",
+                "action": "评论了你的笔记",
+                "content": "这件衣服太好看了！求链接😍",
+                "thumb": "./img/yifu.png",
+                "time": "刚刚"
+            },
+            {
+                "id": 2,
+                "group": "comments",
+                "userName": "旅行日记",
+                "userAvatar": "./img/7.png",
+                "action": "在评论中@了你",
+                "content": "@我 快来看这个，下次我们也去这里打卡！",
+                "thumb": "./img/12.png",
+                "time": "1小时前"
+            },
+            {
+                "id": 3,
+                "group": "comments",
+                "userName": "爱穿搭的喵",
+                "userAvatar": "./img/8.png",
+                "action": "回复了你的评论",
+                "content": "我也觉得，这件外套真的很百搭。",
+                "thumb": "./img/9.png",
+                "time": "3小时前"
+            },
+            {
+                "id": 4,
+                "group": "likes",
+                "userName": "职场达人",
+                "userAvatar": "./img/11.png",
+                "action": "赞了你的笔记",
+                "content": "",
+                "thumb": "./img/10.png",
+                "time": "昨天"
+            },
+            {
+                "id": 5,
+                "group": "likes",
+                "userName": "反诈中心",
+                "userAvatar": "./img/13.png",
+                "action": "收藏了你的笔记",
+                "content": "",
+                "thumb": "./img/14.png",
+                "time": "2天前"
+            },
+            {
+                "id": 6,
+                "group": "follows",
+                "userName": "理财日记",
+                "userAvatar": "./img/15.png",
+                "action": "关注了你",
+                "content": "",
+                "thumb": "",
+                "time": "2天前"
+            },
+            {
+                "id": 7,
+                "group": "follows",
+                "userName": "阿黛",
+                "userAvatar": "./img/7.png",
+                "action": "关注了你",
+                "content": "",
+                "thumb": "",
+                "time": "3天前"
+            }
+        ],
+        "total": 7
+    }
+}

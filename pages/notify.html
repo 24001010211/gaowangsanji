@@ -1,0 +1,173 @@
+<!--
+  张凯悦 24001010211 三级项目 - 通知页
+  100%还原原始三级项目.html通知页结构，仅类名加zhang-前缀
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>24001010211 张凯悦 三级项目报告 - 通知</title>
+    <link rel="stylesheet" href="../nfont/iconfont.css">
+    <link rel="stylesheet" href="../css/common.css">
+</head>
+<body class="zhang-body">
+
+    <div class="zhang-app-container">
+        <aside class="zhang-sidebar">
+            <div class="zhang-logo-area" onclick="location.href='../index.html'">
+                <span class="zhang-logo-icon">小红书</span>
+            </div>
+            <ul class="zhang-nav-menu">
+                <li class="zhang-nav-item" onclick="location.href='../index.html'"><i class="iconfont icon-shouye"></i>首页</li>
+                <li class="zhang-nav-item" onclick="location.href='diandian.html'"><i class="iconfont icon-comment-v2"></i>点点 <span class="zhang-ai-tag">ai</span></li>
+                <li class="zhang-nav-item" onclick="location.href='red.html'"><i class="iconfont icon-wo"></i>RED</li>
+                <li class="zhang-nav-item" onclick="location.href='live.html'"><i class="iconfont icon-zhibo"></i>直播</li>
+                <li class="zhang-nav-item" onclick="location.href='publish.html'"><i class="iconfont icon-fabu"></i>发布</li>
+                <li class="zhang-nav-item active"><i class="iconfont icon-tongzhi"></i>通知</li>
+                <li class="zhang-nav-item" onclick="location.href='message.html'"><i class="iconfont icon-xiaoxi"></i>消息</li>
+                <li class="zhang-nav-item" onclick="location.href='me.html'"><i class="iconfont icon-wo"></i>我</li>
+            </ul>
+            <div class="zhang-sidebar-bottom">
+                <li class="zhang-nav-item" style="font-size: 14px; color: #aaa;"><i class="iconfont icon-gengduo"></i>更多</li>
+                <li class="zhang-nav-item" style="font-size: 14px; color: #aaa;"><i class="iconfont icon-guanyu"></i>关于我们</li>
+            </div>
+        </aside>
+
+        <main class="zhang-main-content">
+            <div class="zhang-page-view zhang-page-notify active">
+            <header>
+                <div class="zhang-notify-search-bar">
+                    <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+                    <input type="text" placeholder="大牌羽绒服推荐">
+                </div>
+
+                <div class="zhang-notify-tabs-container">
+                    <div class="zhang-notify-tabs">
+                        <div class="zhang-notify-tab active" data-ntab="comments">评论和@</div>
+                        <div class="zhang-notify-tab" data-ntab="likes">赞和收藏</div>
+                        <div class="zhang-notify-tab" data-ntab="follows">新增关注</div>
+                    </div>
+                </div>
+            </header>
+
+                <div class="zhang-notify-list">
+                    <div class="zhang-notify-item" data-group="comments">
+                        <div class="zhang-notify-avatar" style="background-image:url('../img/10.png'); background-size:cover;"></div>
+                        <div class="zhang-notify-content">
+                            <div class="zhang-notify-header">
+                                <span class="zhang-notify-name">抓一只小蓝</span>
+                                <span class="zhang-notify-action">评论了你的笔记</span>
+                            </div>
+                            <div class="zhang-notify-text">这件衣服太好看了！求链接😍</div>
+                            <div class="zhang-notify-time">刚刚</div>
+                        </div>
+                        <img class="zhang-notify-thumb" src="../img/yifu.png" alt="笔记封面">
+                    </div>
+
+                    <div class="zhang-notify-item" data-group="comments">
+                        <div class="zhang-notify-avatar" style="background-image:url('../img/7.png'); background-size:cover;"></div>
+                        <div class="zhang-notify-content">
+                            <div class="zhang-notify-header">
+                                <span class="zhang-notify-name">旅行日记</span>
+                                <span class="zhang-notify-action">在评论中@了你</span>
+                            </div>
+                            <div class="zhang-notify-text">@我 快来看这个，下次我们也去这里打卡！</div>
+                            <div class="zhang-notify-time">1小时前</div>
+                        </div>
+                        <img class="zhang-notify-thumb" src="../img/12.png" alt="笔记封面">
+                    </div>
+
+                    <div class="zhang-notify-item" data-group="comments">
+                        <div class="zhang-notify-avatar" style="background-image:url('../img/8.png'); background-size:cover;"></div>
+                        <div class="zhang-notify-content">
+                            <div class="zhang-notify-header">
+                                <span class="zhang-notify-name">爱穿搭的喵</span>
+                                <span class="zhang-notify-action">回复了你的评论</span>
+                            </div>
+                            <div class="zhang-notify-text">我也觉得，这件外套真的很百搭。</div>
+                            <div class="zhang-notify-time">3小时前</div>
+                        </div>
+                        <img class="zhang-notify-thumb" src="../img/9.png" alt="笔记封面">
+                    </div>
+
+                    <div class="zhang-notify-item" data-group="likes" style="display:none;">
+                        <div class="zhang-notify-avatar" style="background-image:url('../img/11.png'); background-size:cover;"></div>
+                        <div class="zhang-notify-content">
+                            <div class="zhang-notify-header">
+                                <span class="zhang-notify-name">职场达人</span>
+                                <span class="zhang-notify-action">赞了你的笔记</span>
+                            </div>
+                            <div class="zhang-notify-time">昨天</div>
+                        </div>
+                        <img class="zhang-notify-thumb" src="../img/10.png" alt="笔记封面">
+                    </div>
+
+                    <div class="zhang-notify-item" data-group="likes" style="display:none;">
+                        <div class="zhang-notify-avatar" style="background-image:url('../img/13.png'); background-size:cover;"></div>
+                        <div class="zhang-notify-content">
+                            <div class="zhang-notify-header">
+                                <span class="zhang-notify-name">反诈中心</span>
+                                <span class="zhang-notify-action">收藏了你的笔记</span>
+                            </div>
+                            <div class="zhang-notify-time">2天前</div>
+                        </div>
+                        <img class="zhang-notify-thumb" src="../img/14.png" alt="笔记封面">
+                    </div>
+
+                    <div class="zhang-notify-item" data-group="follows" style="display:none;">
+                        <div class="zhang-notify-avatar" style="background-image:url('../img/15.png'); background-size:cover;"></div>
+                        <div class="zhang-notify-content">
+                            <div class="zhang-notify-header">
+                                <span class="zhang-notify-name">理财日记</span>
+                                <span class="zhang-notify-action">关注了你</span>
+                            </div>
+                            <div class="zhang-notify-time">2天前</div>
+                        </div>
+                    </div>
+
+                    <div class="zhang-notify-item" data-group="follows" style="display:none;">
+                        <div class="zhang-notify-avatar" style="background-image:url('../img/7.png'); background-size:cover;"></div>
+                        <div class="zhang-notify-content">
+                            <div class="zhang-notify-header">
+                                <span class="zhang-notify-name">阿黛</span>
+                                <span class="zhang-notify-action">关注了你</span>
+                            </div>
+                            <div class="zhang-notify-time">3天前</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <nav class="zhang-bottom-nav">
+        <div class="zhang-bottom-nav-item" onclick="location.href='../index.html'"><svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>首页</div>
+        <div class="zhang-bottom-nav-item" onclick="location.href='red.html'"><svg viewBox="0 0 24 24"><path d="M19 6h-2c0-2.76-2.24-5-5-5S7 3.24 7 6H5c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-7-3c1.66 0 3 1.34 3 3H9c0-1.66 1.34-3 3-3zm7 17H5V8h14v12z"/></svg>购物</div>
+        <div class="zhang-bottom-nav-item" onclick="location.href='publish.html'"><svg viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>发布</div>
+        <div class="zhang-bottom-nav-item" onclick="location.href='message.html'"><svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H6l-2 2V4h16v12z"/></svg>消息</div>
+        <div class="zhang-bottom-nav-item" onclick="location.href='me.html'"><svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>我</div>
+    </nav>
+
+    <script>
+        var zhangNotifyTabs = document.querySelectorAll('.zhang-notify-tab');
+        var zhangNotifyItems = document.querySelectorAll('.zhang-notify-item');
+
+        zhangNotifyTabs.forEach(function(tab) {
+            tab.addEventListener('click', function() {
+                zhangNotifyTabs.forEach(function(t) { t.classList.remove('active'); });
+                this.classList.add('active');
+
+                var targetType = this.dataset.ntab;
+                zhangNotifyItems.forEach(function(item) {
+                    if (item.dataset.group === targetType) {
+                        item.style.display = 'flex';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

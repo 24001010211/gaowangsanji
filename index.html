@@ -1,0 +1,236 @@
+<!--
+  张凯悦 24001010211 三级项目 - 首页
+  100%还原原始三级项目.html首页结构，仅类名加zhang-前缀
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>24001010211 张凯悦 三级项目报告 - 首页</title>
+    <link rel="stylesheet" href="./nfont/iconfont.css">
+    <link rel="stylesheet" href="./css/common.css">
+</head>
+<body class="zhang-body">
+
+    <div class="zhang-app-container">
+        <!-- ================= 左侧导航 ================= -->
+        <aside class="zhang-sidebar">
+            <div class="zhang-logo-area" onclick="location.href='index.html'">
+                <span class="zhang-logo-icon">小红书</span>
+            </div>
+            
+            <ul class="zhang-nav-menu">
+                <li class="zhang-nav-item active">
+                    <i class="iconfont icon-shouye"></i>
+                    首页
+                </li>
+                <li class="zhang-nav-item" onclick="location.href='pages/diandian.html'">
+                    <i class="iconfont icon-comment-v2"></i>
+                    点点 <span class="zhang-ai-tag">ai</span>
+                </li>
+                <li class="zhang-nav-item" onclick="location.href='pages/red.html'">
+                    <i class="iconfont icon-wo"></i>
+                    RED
+                </li>
+                <li class="zhang-nav-item" onclick="location.href='pages/live.html'">
+                    <i class="iconfont icon-zhibo"></i>
+                    直播
+                </li>
+                <li class="zhang-nav-item" onclick="location.href='pages/publish.html'">
+                    <i class="iconfont icon-fabu"></i>
+                    发布
+                </li>
+                <li class="zhang-nav-item" onclick="location.href='pages/notify.html'">
+                    <i class="iconfont icon-tongzhi"></i>
+                    通知
+                </li>
+                <li class="zhang-nav-item" onclick="location.href='pages/message.html'">
+                    <i class="iconfont icon-xiaoxi"></i>
+                    消息
+                </li>
+                <li class="zhang-nav-item" onclick="location.href='pages/me.html'">
+                    <i class="iconfont icon-wo"></i>
+                    我
+                </li>
+            </ul>
+
+            <div class="zhang-sidebar-bottom">
+                <li class="zhang-nav-item" style="font-size: 14px; color: #aaa;">
+                    <i class="iconfont icon-gengduo"></i>
+                    更多
+                </li>
+                <li class="zhang-nav-item" style="font-size: 14px; color: #aaa;">
+                    <i class="iconfont icon-guanyu"></i>
+                    关于我们
+                </li>
+            </div>
+        </aside>
+
+        <!-- ================= 右侧主区域 ================= -->
+        <main class="zhang-main-content">
+            
+            <!-- ============ 首页 ============ -->
+
+            <div class="zhang-page-view zhang-page-home active">
+            <header>
+                <div class="zhang-header-search">
+                    <svg viewBox="0 0 24 24" style="width: 20px; height: 20px; fill: #888;"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+                    <input type="text" placeholder="我在小红书搞装修">
+                    <div class="zhang-search-icons">
+                        <span style="font-size: 14px; display: flex; align-items: center; gap: 4px; color: #fff;">
+                            <svg viewBox="0 0 24 24" style="width: 16px; height: 16px;"><path d="M11 18h2v-2h-2v2zm1-16C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm0-14c-2.21 0-4 1.79-4 4h2c0-1.1.9-2 2-2s2 .9 2 2c0 2-3 1.75-3 5h2c0-2.25 3-2.5 3-5 0-2.21-1.79-4-4-4z"/></svg>
+                            问点点 ai
+                        </span>
+                        <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+                    </div>
+                </div>
+
+                <div class="zhang-tabs-container">
+                    <div class="zhang-tab-item active">推荐</div>
+                    <div class="zhang-tab-item">穿搭</div>
+                    <div class="zhang-tab-item">美食</div>
+                    <div class="zhang-tab-item">彩妆</div>
+                    <div class="zhang-tab-item">影视</div>
+                    <div class="zhang-tab-item">职场</div>
+                    <div class="zhang-tab-item">情感</div>
+                    <div class="zhang-tab-item">家居</div>
+                    <div class="zhang-tab-item">游戏</div>
+                    <div class="zhang-tab-item">旅行</div>
+                    <div class="zhang-tab-item">健身</div>
+                    <div class="zhang-tab-item">视频</div>
+                </div>
+            </header>
+
+                <div class="zhang-feed-container">
+
+                
+                    <div class="zhang-card"><div class="zhang-card-img-wrapper"><img src="./img/yifu.png" alt="图片1"></div><div class="zhang-card-info"><div class="zhang-card-title">秋冬男女生怎么穿？来LookLook</div><div class="zhang-card-footer"><div class="zhang-author-info"><div class="zhang-author-avatar"><img src="" alt="" style="background:#555;"></div><span class="zhang-author-name">Louis</span></div><div class="zhang-like-info"><svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg> 2</div></div></div></div>
+                    
+                    <div class="zhang-card"><div class="zhang-card-img-wrapper"><img src="./img/7.png" alt="图片2"></div><div class="zhang-card-info"><div class="zhang-card-title">私藏男装店铺，平价到设计师品牌都有</div><div class="zhang-card-footer"><div class="zhang-author-info"><div class="zhang-author-avatar"><img src="" alt="" style="background:#555;"></div><span class="zhang-author-name">阿黛</span></div><div class="zhang-like-info"><svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg> 24</div></div></div></div>
+                    
+                    <div class="zhang-card"><div class="zhang-card-img-wrapper"><img src="./img/8.png" alt="图片3"></div><div class="zhang-card-info"><div class="zhang-card-title">考研政治思维导图1️⃣6️⃣</div><div class="zhang-card-footer"><div class="zhang-author-info"><div class="zhang-author-avatar"><img src="" alt="" style="background:#555;"></div><span class="zhang-author-name">酵母盼盼</span></div><div class="zhang-like-info"><svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg> 231</div></div></div></div>
+                    
+                    <div class="zhang-card"><div class="zhang-card-img-wrapper"><img src="./img/9.png" alt="图片4"></div><div class="zhang-card-info"><div class="zhang-card-title">一台18promax在失望的看着我</div><div class="zhang-card-footer"><div class="zhang-author-info"><div class="zhang-author-avatar"><img src="" alt="" style="background:#555;"></div><span class="zhang-author-name">贝贝优品2</span></div><div class="zhang-like-info"><svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg> 181</div></div></div></div>
+                    
+                    <div class="zhang-card"><div class="zhang-card-img-wrapper"><img src="./img/10.png" alt="图片5"></div><div class="zhang-card-info"><div class="zhang-card-title">WeChat｜小众男头</div><div class="zhang-card-footer"><div class="zhang-author-info"><div class="zhang-author-avatar"><img src="" alt="" style="background:#555;"></div><span class="zhang-author-name">抓一只小蓝</span></div><div class="zhang-like-info"><svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg> 1090</div></div></div></div>
+                    
+                    <div class="zhang-card"><div class="zhang-card-img-wrapper"><img src="./img/11.png" alt="图片6"></div><div class="zhang-card-info"><div class="zhang-card-title">猪的哪个部位最好吃？看这里就够了！</div><div class="zhang-card-footer"><div class="zhang-author-info"><div class="zhang-author-avatar"><img src="" alt="" style="background:#555;"></div><span class="zhang-author-name">职场达人</span></div><div class="zhang-like-info"><svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg> 88</div></div></div></div>
+                    
+                    <div class="zhang-card"><div class="zhang-card-img-wrapper"><img src="./img/12.png" alt="图片7"></div><div class="zhang-card-info"><div class="zhang-card-title">plog🥯｜00后打工人的上班解馋搭子</div><div class="zhang-card-footer"><div class="zhang-author-info"><div class="zhang-author-avatar"><img src="" alt="" style="background:#555;"></div><span class="zhang-author-name">打工人日常</span></div><div class="zhang-like-info"><svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg> 12</div></div></div></div>
+                    
+                    <div class="zhang-card"><div class="zhang-card-img-wrapper"><img src="./img/13.png" alt="图片8"></div><div class="zhang-card-info"><div class="zhang-card-title">不允许任何人错过泽田的金色飞球魔法烧🪄🍬</div><div class="zhang-card-footer"><div class="zhang-author-info"><div class="zhang-author-avatar"><img src="" alt="" style="background:#555;"></div><span class="zhang-author-name">反诈中心</span></div><div class="zhang-like-info"><svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg> 456</div></div></div></div>
+                    
+                    <div class="zhang-card"><div class="zhang-card-img-wrapper"><img src="./img/14.png" alt="图片9"></div><div class="zhang-card-info"><div class="zhang-card-title">秋日野餐氛围组✨盒马这罐微醺快乐酒安排</div><div class="zhang-card-footer"><div class="zhang-author-info"><div class="zhang-author-avatar"><img src="" alt="" style="background:#555;"></div><span class="zhang-author-name">校园小助手</span></div><div class="zhang-like-info"><svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg> 33</div></div></div></div>
+                    
+                    <div class="zhang-card"><div class="zhang-card-img-wrapper"><img src="./img/15.png" alt="图片10"></div><div class="zhang-card-info"><div class="zhang-card-title">北京合生汇！！有了有了！</div><div class="zhang-card-footer"><div class="zhang-author-info"><div class="zhang-author-avatar"><img src="" alt="" style="background:#555;"></div><span class="zhang-author-name">理财日记</span></div><div class="zhang-like-info"><svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg> 777</div></div></div></div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- ================= 底部固定导航栏 ================= -->
+    <nav class="zhang-bottom-nav">
+        <div class="zhang-bottom-nav-item active">
+            <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+            首页
+        </div>
+        <div class="zhang-bottom-nav-item" onclick="location.href='pages/red.html'">
+            <svg viewBox="0 0 24 24"><path d="M19 6h-2c0-2.76-2.24-5-5-5S7 3.24 7 6H5c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-7-3c1.66 0 3 1.34 3 3H9c0-1.66 1.34-3 3-3zm7 17H5V8h14v12z"/></svg>
+            购物
+        </div>
+        <div class="zhang-bottom-nav-item" onclick="location.href='pages/publish.html'">
+            <svg viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+            发布
+        </div>
+        <div class="zhang-bottom-nav-item" onclick="location.href='pages/message.html'">
+            <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H6l-2 2V4h16v12z"/></svg>
+            消息
+        </div>
+        <div class="zhang-bottom-nav-item" onclick="location.href='pages/me.html'">
+            <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+            我
+        </div>
+    </nav>
+
+    <script>
+        var zhangTabItems = document.querySelectorAll('.zhang-tab-item');
+        zhangTabItems.forEach(function(tab) {
+            tab.addEventListener('click', function() {
+                var parentContainer = this.closest('.zhang-tabs-container');
+                var siblings = parentContainer.querySelectorAll('.zhang-tab-item');
+                siblings.forEach(function(t) { t.classList.remove('active'); });
+                this.classList.add('active');
+            });
+        });
+    </script>
+
+    <script>
+    (function() {
+        var canvas = document.createElement('canvas');
+        canvas.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:1;opacity:0.32;';
+        document.body.appendChild(canvas);
+        var ctx = canvas.getContext('2d');
+        var particles = [];
+        var ZHANG_PARTICLE_COUNT = 55;
+
+        function zhangResize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        zhangResize();
+        window.addEventListener('resize', zhangResize);
+
+        function ZhangParticle() {
+            this.x = Math.random() * canvas.width;
+            this.y = Math.random() * canvas.height;
+            this.vx = (Math.random() - 0.5) * 0.35;
+            this.vy = (Math.random() - 0.5) * 0.35;
+            this.r = Math.random() * 1.8 + 0.5;
+            this.a = Math.random() * 0.5 + 0.2;
+        }
+
+        for (var i = 0; i < ZHANG_PARTICLE_COUNT; i++) {
+            particles.push(new ZhangParticle());
+        }
+
+        function zhangConnect() {
+            for (var i = 0; i < particles.length; i++) {
+                for (var j = i + 1; j < particles.length; j++) {
+                    var dx = particles[i].x - particles[j].x;
+                    var dy = particles[i].y - particles[j].y;
+                    var dist = Math.sqrt(dx * dx + dy * dy);
+                    if (dist < 130) {
+                        ctx.strokeStyle = 'rgba(255,36,66,' + (0.12 * (1 - dist / 130)) + ')';
+                        ctx.lineWidth = 0.5;
+                        ctx.beginPath();
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+        }
+
+        function zhangDraw() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (var i = 0; i < particles.length; i++) {
+                var p = particles[i];
+                p.x += p.vx;
+                p.y += p.vy;
+                if (p.x < 0 || p.x > canvas.width) p.vx = -p.vx;
+                if (p.y < 0 || p.y > canvas.height) p.vy = -p.vy;
+                ctx.fillStyle = 'rgba(255,36,66,' + p.a + ')';
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                ctx.fill();
+            }
+            zhangConnect();
+            requestAnimationFrame(zhangDraw);
+        }
+        zhangDraw();
+    })();
+    </script>
+</body>
+</html>

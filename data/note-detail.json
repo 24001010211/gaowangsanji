@@ -1,0 +1,19 @@
+{
+    "zhang_code": 200,
+    "zhang_msg": "success",
+    "zhang_data": {
+        "id": 1,
+        "title": "秋冬男女生怎么穿？来LookLook",
+        "cover": "../img/yifu.png",
+        "author": "Louis",
+        "authorAvatar": "",
+        "authorId": "user_001",
+        "likes": 2,
+        "category": "穿搭",
+        "tags": ["秋冬穿搭", "OOTD", "男生穿搭"],
+        "content": "这是一篇关于秋冬穿搭的笔记内容。\n\n秋冬季节来临，很多同学都在问秋冬应该怎么穿才好看又保暖。今天给大家分享一些秋冬穿搭的小技巧：\n\n1️⃣ 层次感很重要，内搭+外套的组合永远不会出错\n2️⃣ 大地色系百搭不出错，棕色、米色、卡其色都是秋冬的好选择\n3️⃣ 一件好的大衣可以穿很多年\n4️⃣ 围巾帽子是提升氛围感的利器\n\n希望这些小技巧对你有帮助～记得点赞收藏哦！",
+        "createdAt": "2026-11-25 10:30",
+        "views": 1523,
+        "collects": 45
+    }
+}
