@@ -1,126 +1,61 @@
 /*
-  张凯悦 24001010211 三级项目 - 笔记详情页样式
-*/
+ * 张凯悦 24001010211
+ * 2026-12-03
+ * 笔记详情页专属样式
+ */
 
-.zhang-page-detail {
-    padding: 0;
-}
-
-.zhang-detail-header {
-    display: flex;
-    align-items: center;
-    gap: 20px;
-    padding: 16px 28px;
-    background: #fff;
-    border-bottom: 1px solid #f0f0f0;
-    position: sticky;
-    top: 0;
-    z-index: 10;
+.zhang-detail-page {
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+    padding-top: 20px;
+    animation: zhangCardIn 0.4s ease;
 }
 
 .zhang-detail-back {
     display: flex;
     align-items: center;
-    gap: 4px;
-    background: none;
-    border: none;
+    gap: 6px;
+    color: #888;
     cursor: pointer;
     font-size: 14px;
-    color: #333;
-    padding: 6px 12px;
-    border-radius: 6px;
-    transition: background .2s;
+    margin-bottom: 20px;
+    transition: color 0.2s;
+    text-decoration: none;
 }
 
 .zhang-detail-back:hover {
-    background: #f5f5f5;
-}
-
-.zhang-detail-search {
-    flex: 1;
-    display: flex;
-    align-items: center;
-    max-width: 360px;
-    background: #f5f5f5;
-    border-radius: 20px;
-    padding: 0 14px;
-    height: 36px;
-    gap: 8px;
-}
-
-.zhang-detail-search input {
-    flex: 1;
-    border: none;
-    background: none;
-    outline: none;
-    font-size: 13px;
-    color: #333;
-}
-
-.zhang-detail-header-right {
-    margin-left: auto;
-}
-
-.zhang-detail-category-tag {
-    display: inline-block;
-    padding: 4px 14px;
-    background: linear-gradient(135deg, #ff2442, #ff6b81);
     color: #fff;
-    font-size: 12px;
-    border-radius: 14px;
-    font-weight: 500;
 }
 
-.zhang-detail-body {
-    display: flex;
-    gap: 24px;
-    padding: 24px 28px;
-    max-width: 1280px;
-    margin: 0 auto;
+.zhang-detail-back svg {
+    width: 20px;
+    height: 20px;
+    fill: currentColor;
 }
 
-.zhang-detail-left {
-    flex: 1;
-    min-width: 0;
-}
-
-.zhang-detail-right {
-    width: 320px;
-    flex-shrink: 0;
-}
-
-.zhang-detail-image {
-    width: 100%;
-    background: #f5f5f5;
-    border-radius: 12px;
+.zhang-detail-card {
+    background-color: #1e1e1e;
+    border-radius: 16px;
     overflow: hidden;
-    margin-bottom: 20px;
-    aspect-ratio: 4 / 3;
-    display: flex;
-    align-items: center;
-    justify-content: center;
 }
 
-.zhang-detail-image img {
+.zhang-detail-img {
     width: 100%;
-    height: 100%;
+    max-height: 500px;
     object-fit: cover;
     display: block;
 }
 
-.zhang-detail-info {
-    background: #fff;
-    border-radius: 12px;
-    padding: 28px 32px;
-    margin-bottom: 20px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+.zhang-detail-body {
+    padding: 24px;
 }
 
 .zhang-detail-title {
-    font-size: 22px;
-    font-weight: 700;
-    color: #222;
-    margin: 0 0 20px;
+    font-size: 20px;
+    font-weight: bold;
+    color: #fff;
+    margin-bottom: 16px;
     line-height: 1.4;
 }
 
@@ -128,80 +63,34 @@
     display: flex;
     align-items: center;
     gap: 12px;
-    padding-bottom: 20px;
-    border-bottom: 1px solid #f0f0f0;
     margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
 }
 
-.zhang-detail-author-avatar {
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    overflow: hidden;
-    flex-shrink: 0;
-    background: linear-gradient(135deg, #ff2442, #ff6b81);
-}
-
-.zhang-detail-author-avatar img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-.zhang-detail-author-meta {
-    flex: 1;
-    min-width: 0;
+.zhang-detail-author .zhang-author-avatar {
+    width: 40px;
+    height: 40px;
 }
 
 .zhang-detail-author-name {
     font-size: 15px;
-    font-weight: 600;
-    color: #333;
-    margin-bottom: 2px;
+    color: #e6e6e6;
+    font-weight: 500;
 }
 
-.zhang-detail-author-sub {
+.zhang-detail-meta {
     font-size: 12px;
-    color: #999;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-}
-
-.zhang-detail-dot {
-    color: #ccc;
-}
-
-.zhang-detail-follow-btn {
-    flex-shrink: 0;
-    padding: 6px 18px;
-    background: #fff;
-    border: 1px solid #ff2442;
-    color: #ff2442;
-    font-size: 13px;
-    border-radius: 18px;
-    cursor: pointer;
-    transition: all .2s;
-}
-
-.zhang-detail-follow-btn:hover {
-    background: #ff2442;
-    color: #fff;
-}
-
-.zhang-detail-follow-btn.followed {
-    background: #f5f5f5;
-    border-color: #e0e0e0;
     color: #666;
+    margin-left: auto;
 }
 
 .zhang-detail-content {
     font-size: 15px;
+    color: #ccc;
     line-height: 1.8;
-    color: #333;
-    white-space: pre-wrap;
-    word-break: break-word;
     margin-bottom: 20px;
+    white-space: pre-wrap;
 }
 
 .zhang-detail-tags {
@@ -212,278 +101,123 @@
 }
 
 .zhang-detail-tag {
+    background-color: #262626;
+    color: #ff6b80;
     padding: 4px 12px;
-    background: #fff5f5;
-    color: #ff2442;
-    font-size: 12px;
-    border-radius: 4px;
-    cursor: pointer;
-    transition: background .2s;
+    border-radius: 12px;
+    font-size: 13px;
 }
 
-.zhang-detail-tag:hover {
-    background: #ffe8e8;
-}
-
-.zhang-detail-stats-bar {
+.zhang-detail-actions {
     display: flex;
-    gap: 24px;
+    gap: 16px;
     padding-top: 16px;
-    border-top: 1px solid #f0f0f0;
+    border-top: 1px solid rgba(255,255,255,0.05);
 }
 
-.zhang-detail-stat-item {
+.zhang-detail-action {
     display: flex;
     align-items: center;
     gap: 6px;
-    font-size: 13px;
-    color: #999;
+    font-size: 14px;
+    color: #888;
+    cursor: pointer;
+    transition: color 0.2s, transform 0.2s;
+    background: none;
+    border: none;
+    padding: 0;
 }
 
-.zhang-detail-comments {
-    background: #fff;
-    border-radius: 12px;
-    padding: 24px 28px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+.zhang-detail-action:hover {
+    color: #ff2442;
+    transform: scale(1.05);
 }
 
-.zhang-detail-comments-title {
+.zhang-detail-action.liked {
+    color: #ff2442;
+}
+
+.zhang-detail-action svg {
+    width: 20px;
+    height: 20px;
+    fill: currentColor;
+}
+
+.zhang-comments-section {
+    margin-top: 30px;
+}
+
+.zhang-comments-title {
     font-size: 16px;
-    font-weight: 600;
-    color: #333;
-    margin: 0 0 20px;
+    font-weight: bold;
+    color: #fff;
+    margin-bottom: 16px;
 }
 
-.zhang-detail-comment-input {
+.zhang-comment-item {
+    display: flex;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.zhang-comment-item .zhang-author-avatar {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+}
+
+.zhang-comment-body {
+    flex: 1;
+}
+
+.zhang-comment-name {
+    font-size: 13px;
+    color: #aaa;
+    margin-bottom: 4px;
+}
+
+.zhang-comment-text {
+    font-size: 14px;
+    color: #e6e6e6;
+    line-height: 1.5;
+}
+
+.zhang-comment-input-area {
     display: flex;
     gap: 10px;
-    margin-bottom: 20px;
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255,255,255,0.05);
 }
 
-.zhang-detail-comment-input input {
+.zhang-comment-input-area input {
     flex: 1;
-    height: 40px;
-    padding: 0 14px;
-    border: 1px solid #e8e8e8;
+    padding: 10px 14px;
+    border: 1px solid #333;
     border-radius: 20px;
-    outline: none;
+    background-color: #262626;
+    color: #fff;
     font-size: 13px;
-    background: #fafafa;
-    transition: border-color .2s, background .2s;
+    outline: none;
+    transition: border-color 0.2s;
 }
 
-.zhang-detail-comment-input input:focus {
+.zhang-comment-input-area input:focus {
     border-color: #ff2442;
-    background: #fff;
 }
 
-.zhang-detail-comment-input button {
-    height: 40px;
-    padding: 0 22px;
-    background: #ff2442;
+.zhang-comment-input-area button {
+    padding: 10px 20px;
+    background-color: #ff2442;
     color: #fff;
     border: none;
     border-radius: 20px;
     font-size: 13px;
     cursor: pointer;
-    transition: background .2s;
+    transition: background-color 0.2s;
 }
 
-.zhang-detail-comment-input button:hover {
-    background: #e61e3a;
-}
-
-.zhang-detail-empty-comment {
-    text-align: center;
-    padding: 40px 0;
-    color: #bbb;
-    font-size: 13px;
-}
-
-.zhang-detail-comment-item {
-    display: flex;
-    gap: 12px;
-    padding: 14px 0;
-    border-bottom: 1px solid #f5f5f5;
-}
-
-.zhang-detail-comment-item:last-child {
-    border-bottom: none;
-}
-
-.zhang-detail-comment-avatar {
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    flex-shrink: 0;
-    background: linear-gradient(135deg, #ccc, #999);
-    overflow: hidden;
-}
-
-.zhang-detail-comment-body {
-    flex: 1;
-    min-width: 0;
-}
-
-.zhang-detail-comment-name {
-    font-size: 13px;
-    font-weight: 600;
-    color: #333;
-    margin-bottom: 4px;
-}
-
-.zhang-detail-comment-text {
-    font-size: 13px;
-    color: #666;
-    line-height: 1.6;
-    margin-bottom: 4px;
-}
-
-.zhang-detail-comment-time {
-    font-size: 11px;
-    color: #bbb;
-}
-
-.zhang-detail-interaction {
-    background: #fff;
-    border-radius: 12px;
-    padding: 16px;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
-    margin-bottom: 20px;
-    position: sticky;
-    top: 80px;
-}
-
-.zhang-detail-interact-btn {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 12px 16px;
-    background: none;
-    border: none;
-    cursor: pointer;
-    font-size: 14px;
-    color: #555;
-    border-radius: 8px;
-    transition: background .2s, color .2s;
-}
-
-.zhang-detail-interact-btn:hover {
-    background: #fff5f5;
-    color: #ff2442;
-}
-
-.zhang-detail-interact-btn.liked,
-.zhang-detail-interact-btn.collected {
-    color: #ff2442;
-}
-
-.zhang-detail-related {
-    background: #fff;
-    border-radius: 12px;
-    padding: 20px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
-}
-
-.zhang-detail-related-title {
-    font-size: 15px;
-    font-weight: 600;
-    color: #333;
-    margin: 0 0 16px;
-}
-
-.zhang-detail-related-list {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-}
-
-.zhang-detail-related-item {
-    display: flex;
-    gap: 10px;
-    cursor: pointer;
-    transition: transform .2s;
-}
-
-.zhang-detail-related-item:hover {
-    transform: translateX(2px);
-}
-
-.zhang-detail-related-cover {
-    width: 72px;
-    height: 72px;
-    border-radius: 6px;
-    overflow: hidden;
-    flex-shrink: 0;
-    background: #f5f5f5;
-}
-
-.zhang-detail-related-cover img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-.zhang-detail-related-meta {
-    flex: 1;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-}
-
-.zhang-detail-related-title-text {
-    font-size: 13px;
-    font-weight: 500;
-    color: #333;
-    line-height: 1.4;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-}
-
-.zhang-detail-related-author {
-    font-size: 11px;
-    color: #999;
-}
-
-@media (max-width: 1100px) {
-    .zhang-detail-body {
-        flex-direction: column;
-    }
-
-    .zhang-detail-right {
-        width: 100%;
-    }
-
-    .zhang-detail-interaction {
-        position: static;
-        flex-direction: row;
-        gap: 0;
-        justify-content: space-around;
-    }
-
-    .zhang-detail-interact-btn {
-        flex: 1;
-        justify-content: center;
-    }
-}
-
-@media (max-width: 640px) {
-    .zhang-detail-body {
-        padding: 16px;
-    }
-
-    .zhang-detail-info,
-    .zhang-detail-comments {
-        padding: 20px;
-    }
-
-    .zhang-detail-title {
-        font-size: 18px;
-    }
+.zhang-comment-input-area button:hover {
+    background-color: #e61e3a;
 }

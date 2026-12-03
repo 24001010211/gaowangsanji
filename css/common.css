@@ -1,4 +1,4 @@
-* {
+﻿* {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
@@ -236,9 +236,43 @@
     object-fit: cover;
     transition: transform 0.3s ease;
 }
+/* ===== 卡片图片左上角 ID 角标 ===== */
+.zhang-card-img-wrapper { position: relative; }
+.zhang-card-id-badge {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    z-index: 2;
+    background: linear-gradient(135deg, #ff2442, #ff6b80);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(255, 36, 66, 0.4);
+    letter-spacing: 0.5px;
+    pointer-events: none;
+}
 
 .zhang-card-img-wrapper img[src=""] { opacity: 0; }
 .zhang-card:hover .zhang-card-img-wrapper img { transform: scale(1.03); }
+/* ===== 卡片图片左上角 ID 角标 ===== */
+.zhang-card-img-wrapper { position: relative; }
+.zhang-card-id-badge {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    z-index: 2;
+    background: linear-gradient(135deg, #ff2442, #ff6b80);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(255, 36, 66, 0.4);
+    letter-spacing: 0.5px;
+    pointer-events: none;
+}
 
 .zhang-card-info { padding: 10px 4px; }
 
@@ -1256,6 +1290,23 @@
 }
 .zhang-card:hover .zhang-card-img-wrapper img {
     transform: scale(1.05);
+}
+/* ===== 卡片图片左上角 ID 角标 ===== */
+.zhang-card-img-wrapper { position: relative; }
+.zhang-card-id-badge {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    z-index: 2;
+    background: linear-gradient(135deg, #ff2442, #ff6b80);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(255, 36, 66, 0.4);
+    letter-spacing: 0.5px;
+    pointer-events: none;
 }
 .zhang-card-img-wrapper {
     transition: box-shadow 0.35s ease;

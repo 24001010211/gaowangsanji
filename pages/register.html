@@ -1,100 +1,189 @@
-<!--
-  张凯悦 24001010211 三级项目 - 注册页
--->
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>24001010211 张凯悦 - 注册</title>
-    <link rel="stylesheet" href="../nfont/iconfont.css">
+    <title>注册 - ZhangRed</title>
     <link rel="stylesheet" href="../css/common.css">
+    <link rel="stylesheet" href="../css/login.css">
     <link rel="stylesheet" href="../css/register.css">
+    <link rel="stylesheet" href="../nfont/iconfont.css">
 </head>
-<body class="zhang-body zhang-register-body">
+<body class="zhang-auth-body">
+    <header style="display:none;"></header>
 
-    <header class="zhang-register-header">
-        <div class="zhang-register-logo" onclick="location.href='../index.html'">
-            <span class="zhang-logo-icon">小红书</span>
+    <main class="zhang-auth-card">
+        <div class="zhang-auth-logo">
+            <div class="zhang-logo-icon">ZhangRed</div>
+            <div class="zhang-auth-title">创建账号</div>
         </div>
-        <div class="zhang-register-nav">
-            <a href="../index.html">返回首页</a>
-            <span class="zhang-register-nav-sep">|</span>
-            <a href="login.html">已有账号？去登录</a>
-        </div>
-    </header>
 
-    <main class="zhang-register-main">
-        <div class="zhang-register-card">
-            <div class="zhang-register-card-header">
-                <h1>加入小红书</h1>
-                <p>注册账号，发现更多精彩内容</p>
+        <form id="zhangRegisterForm" class="zhang-auth-form" novalidate>
+            <div class="zhang-form-group">
+                <label for="zhangRegUsername">用户名</label>
+                <input type="text" id="zhangRegUsername" name="username" placeholder="2-12位字符">
+                <div class="zhang-form-error" id="zhangRegUsernameErr"></div>
             </div>
 
-            <form class="zhang-register-form" onsubmit="return zhangDoRegister(event)">
-                <div class="zhang-register-field">
-                    <label>用户名</label>
-                    <div class="zhang-register-input-wrap">
-                        <input type="text" id="zhang-reg-username" placeholder="请输入 3-16 位用户名" maxlength="16">
-                    </div>
+            <div class="zhang-form-group">
+                <label for="zhangRegPassword">密码</label>
+                <input type="password" id="zhangRegPassword" name="password" placeholder="至少6位">
+                <div class="zhang-password-strength" id="zhangPwdStrength">
+                    <span></span><span></span><span></span>
                 </div>
+                <div class="zhang-form-error" id="zhangRegPasswordErr"></div>
+            </div>
 
-                <div class="zhang-register-field">
-                    <label>手机号</label>
-                    <div class="zhang-register-input-wrap">
-                        <input type="tel" id="zhang-reg-phone" placeholder="请输入 11 位手机号" maxlength="11">
-                    </div>
+            <div class="zhang-form-group">
+                <label for="zhangRegConfirm">确认密码</label>
+                <input type="password" id="zhangRegConfirm" name="confirm" placeholder="再次输入密码">
+                <div class="zhang-form-error" id="zhangRegConfirmErr"></div>
+            </div>
+
+            <div class="zhang-form-group">
+                <label for="zhangRegCaptcha">验证码</label>
+                <div class="zhang-captcha-row">
+                    <input type="text" id="zhangRegCaptcha" name="captcha" placeholder="输入验证码" maxlength="4">
+                    <div class="zhang-captcha-img" id="zhangCaptchaImg" title="点击刷新"></div>
                 </div>
+                <div class="zhang-form-error" id="zhangRegCaptchaErr"></div>
+            </div>
 
-                <div class="zhang-register-field">
-                    <label>验证码</label>
-                    <div class="zhang-register-input-wrap zhang-register-code-wrap">
-                        <input type="text" id="zhang-reg-code" placeholder="请输入 6 位验证码" maxlength="6">
-                        <button type="button" class="zhang-register-code-btn" id="zhang-reg-code-btn" onclick="zhangSendCode()">获取验证码</button>
-                    </div>
-                </div>
+            <div class="zhang-agree-row">
+                <input type="checkbox" id="zhangAgree">
+                <label for="zhangAgree">我已阅读并同意 <a href="javascript:void(0)">《用户协议》</a> 和 <a href="javascript:void(0)">《隐私政策》</a></label>
+            </div>
+            <div class="zhang-form-error" id="zhangAgreeErr" style="text-align:center;"></div>
 
-                <div class="zhang-register-field">
-                    <label>设置密码</label>
-                    <div class="zhang-register-input-wrap">
-                        <input type="password" id="zhang-reg-password" placeholder="至少 6 位，包含字母和数字" autocomplete="new-password">
-                        <button type="button" class="zhang-register-pwd-toggle" onclick="zhangTogglePwd('zhang-reg-password', this)">
-                            <svg viewBox="0 0 24 24" width="20" height="20" fill="#999"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
-                        </button>
-                    </div>
-                </div>
+            <button type="submit" class="zhang-auth-btn" id="zhangRegisterBtn">注 册</button>
+        </form>
 
-                <div class="zhang-register-field">
-                    <label>确认密码</label>
-                    <div class="zhang-register-input-wrap">
-                        <input type="password" id="zhang-reg-password2" placeholder="请再次输入密码" autocomplete="new-password">
-                        <button type="button" class="zhang-register-pwd-toggle" onclick="zhangTogglePwd('zhang-reg-password2', this)">
-                            <svg viewBox="0 0 24 24" width="20" height="20" fill="#999"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
-                        </button>
-                    </div>
-                </div>
-
-                <label class="zhang-register-agree-check">
-                    <input type="checkbox" id="zhang-reg-agree">
-                    <span>
-                        我已阅读并同意
-                        <a href="#">《用户协议》</a>
-                        和
-                        <a href="#">《隐私政策》</a>
-                    </span>
-                </label>
-
-                <button type="submit" class="zhang-register-btn">注 册</button>
-
-                <div class="zhang-register-msg" id="zhang-reg-msg"></div>
-            </form>
+        <div class="zhang-auth-footer">
+            <span>已有账号？</span>
+            <a href="./login.html">立即登录</a>
+        </div>
+        <div class="zhang-auth-back">
+            <a href="../index.html">← 返回首页</a>
         </div>
     </main>
 
-    <footer class="zhang-register-footer">
-        <p>© 2025 张凯悦 24001010211 高级网页设计三级项目 · 小红书模仿站</p>
-    </footer>
+    <footer style="display:none;"></footer>
 
-    <script src="../js/register.js"></script>
+    <script src="../js/common.js"></script>
+    <script src="../js/api.js"></script>
+    <script>
+    (function () {
+        var form = Zhang.$('#zhangRegisterForm');
+        var usernameEl = Zhang.$('#zhangRegUsername');
+        var passwordEl = Zhang.$('#zhangRegPassword');
+        var confirmEl = Zhang.$('#zhangRegConfirm');
+        var captchaEl = Zhang.$('#zhangRegCaptcha');
+        var captchaImg = Zhang.$('#zhangCaptchaImg');
+        var strengthBar = Zhang.$('#zhangPwdStrength');
+        var agreeEl = Zhang.$('#zhangAgree');
+
+        var errMap = {
+            username: Zhang.$('#zhangRegUsernameErr'),
+            password: Zhang.$('#zhangRegPasswordErr'),
+            confirm: Zhang.$('#zhangRegConfirmErr'),
+            captcha: Zhang.$('#zhangRegCaptchaErr'),
+            agree: Zhang.$('#zhangAgreeErr')
+        };
+
+        var zhangCurrentCaptcha = '';
+
+        function zhangGenCaptcha() {
+            var chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+            var result = '';
+            for (var i = 0; i < 4; i++) {
+                result += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            zhangCurrentCaptcha = result;
+            captchaImg.textContent = result;
+        }
+        zhangGenCaptcha();
+        captchaImg.addEventListener('click', zhangGenCaptcha);
+
+        function zhangClearErr(key) {
+            errMap[key].textContent = '';
+            var map = { username: usernameEl, password: passwordEl, confirm: confirmEl, captcha: captchaEl };
+            if (map[key]) map[key].classList.remove('zhang-error');
+        }
+
+        function zhangShowErr(key, msg) {
+            errMap[key].textContent = msg;
+            var map = { username: usernameEl, password: passwordEl, confirm: confirmEl, captcha: captchaEl };
+            if (map[key]) map[key].classList.add('zhang-error');
+        }
+
+        function zhangCheckStrength(pwd) {
+            var level = 0;
+            if (pwd.length >= 6) level++;
+            if (/[A-Z]/.test(pwd) && /[a-z]/.test(pwd)) level++;
+            if (/\d/.test(pwd) && /[^A-Za-z0-9]/.test(pwd)) level++;
+            strengthBar.className = 'zhang-password-strength';
+            if (pwd.length === 0) return;
+            if (level === 1) strengthBar.classList.add('weak');
+            else if (level === 2) strengthBar.classList.add('medium');
+            else strengthBar.classList.add('strong');
+        }
+
+        passwordEl.addEventListener('input', function () {
+            zhangClearErr('password');
+            zhangCheckStrength(passwordEl.value);
+        });
+        usernameEl.addEventListener('blur', function () { zhangClearErr('username'); });
+        confirmEl.addEventListener('blur', function () { zhangClearErr('confirm'); });
+        captchaEl.addEventListener('blur', function () { zhangClearErr('captcha'); });
+
+        form.addEventListener('submit', function (e) {
+            e.preventDefault();
+            var valid = true;
+
+            var u = usernameEl.value.trim();
+            if (!u) { zhangShowErr('username', '请输入用户名'); valid = false; }
+            else if (u.length < 2 || u.length > 12) { zhangShowErr('username', '用户名需2-12位'); valid = false; }
+
+            var p = passwordEl.value;
+            if (!p) { zhangShowErr('password', '请输入密码'); valid = false; }
+            else if (p.length < 6) { zhangShowErr('password', '密码至少6位'); valid = false; }
+
+            var c = confirmEl.value;
+            if (!c) { zhangShowErr('confirm', '请再次输入密码'); valid = false; }
+            else if (c !== p) { zhangShowErr('confirm', '两次密码不一致'); valid = false; }
+
+            var cap = captchaEl.value.trim().toUpperCase();
+            if (!cap) { zhangShowErr('captcha', '请输入验证码'); valid = false; }
+            else if (cap !== zhangCurrentCaptcha) { zhangShowErr('captcha', '验证码错误'); valid = false; zhangGenCaptcha(); captchaEl.value = ''; }
+
+            if (!agreeEl.checked) { zhangShowErr('agree', '请先同意用户协议'); valid = false; }
+            else zhangClearErr('agree');
+
+            if (!valid) return;
+
+            var btn = Zhang.$('#zhangRegisterBtn');
+            btn.disabled = true;
+            btn.textContent = '注册中...';
+
+            Zhang.API.register(u, p).then(function (res) {
+                if (res.zhang_code === 200) {
+                    Zhang.toast('注册成功！正在跳转...');
+                    setTimeout(function () {
+                        var redirect = Zhang.getQuery('redirect');
+                        location.href = redirect || '../index.html';
+                    }, 1000);
+                } else {
+                    Zhang.toast(res.zhang_msg || '注册失败');
+                    btn.disabled = false;
+                    btn.textContent = '注 册';
+                }
+            }).catch(function () {
+                Zhang.toast('网络异常，请稍后重试');
+                btn.disabled = false;
+                btn.textContent = '注 册';
+            });
+        });
+    })();
+    </script>
 </body>
 </html>

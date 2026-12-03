@@ -48,8 +48,31 @@
         },
 
         getNoteDetail: function (id) {
-            return zkyFetchJSON('note-detail.json').then(function (res) {
-                return { zhang_code: 200, zhang_msg: 'success', zhang_data: res.zhang_data };
+            var noteId = Number(id) || id;
+            return Promise.all([
+                zkyFetchJSON('notes.json'),
+                zkyFetchJSON('note-detail.json')
+            ]).then(function (results) {
+                var notesRes = results[0];
+                var detailRes = results[1];
+                var baseNote = null;
+                var detailNote = null;
+
+                if (notesRes.zhang_data && notesRes.zhang_data.list) {
+                    baseNote = notesRes.zhang_data.list.find(function (n) { return n.id === noteId; });
+                }
+                if (detailRes.zhang_data && Array.isArray(detailRes.zhang_data)) {
+                    detailNote = detailRes.zhang_data.find(function (d) { return d.id === noteId; });
+                } else if (detailRes.zhang_data && detailRes.zhang_data.id === noteId) {
+                    detailNote = detailRes.zhang_data;
+                }
+
+                if (!baseNote && !detailNote) {
+                    return { zhang_code: 404, zhang_msg: '笔记不存在', zhang_data: null };
+                }
+
+                var merged = Object.assign({}, baseNote || {}, detailNote || {});
+                return { zhang_code: 200, zhang_msg: 'success', zhang_data: merged };
             });
         },
 

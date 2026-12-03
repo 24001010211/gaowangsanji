@@ -1,4 +1,4 @@
-<!--
+﻿<!--
   张凯悦 24001010211 三级项目 - 直播页
   100%还原原始三级项目.html直播页结构，仅类名加zhang-前缀
 -->
@@ -45,14 +45,22 @@
                 </li>
             </ul>
             <div class="zhang-sidebar-bottom">
-                <li class="zhang-nav-item" style="font-size: 14px; color: #aaa;"><i class="iconfont icon-gengduo"></i>更多</li>
-                <li class="zhang-nav-item" style="font-size: 14px; color: #aaa;"><i class="iconfont icon-guanyu"></i>关于我们</li>
+                <div id="zhangUserBox" style="padding:10px 12px;border-top:1px solid rgba(255,255,255,0.06);margin-bottom:8px;">
+                    <a href="#" id="zhangLoginLink" style="color:#ff2442;font-size:13px;text-decoration:none;">登录 / 注册</a>
+                </div>
+                <li class="zhang-nav-item" style="font-size: 14px; color: #aaa;">
+                    <i class="iconfont icon-gengduo"></i>
+                    更多
+                </li>
+                <li class="zhang-nav-item" style="font-size: 14px; color: #aaa;">
+                    <i class="iconfont icon-guanyu"></i>
+                    关于我们
+                </li>
             </div>
         </aside>
 
         <main class="zhang-main-content">
             <div class="zhang-page-view zhang-page-live active">
-            <header>
                 <div class="zhang-header-search">
                     <svg viewBox="0 0 24 24" style="width: 20px; height: 20px; fill: #888;"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
                     <input type="text" placeholder="小红书怎么领券">
@@ -74,7 +82,6 @@
                     <div class="zhang-tab-item">科技财经</div>
                     <div class="zhang-tab-item">运动户外</div>
                 </div>
-            </header>
 
                 <div class="zhang-feed-container">
                     <div class="zhang-card"><div class="zhang-card-img-wrapper"><div class="zhang-live-badge"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/></svg>直播中</div><img src="" alt="直播1"></div><div class="zhang-card-info"><div class="zhang-card-title">感受一下法核妲己的压迫感 秒杀</div><div class="zhang-card-footer"><div class="zhang-author-info"><div class="zhang-author-avatar"><img src="" alt="" style="background:#555;"></div><span class="zhang-author-name">苏子铭 (国服妲己)</span></div><div class="zhang-view-info"><svg viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>171</div></div></div></div>
@@ -111,5 +118,37 @@
             });
         });
     </script>
+<script src="../js/common.js"></script>
+<script src="../js/api.js"></script>
+<script>
+(function(){
+    function zhangUpdateUserBox(){
+        var box=document.getElementById("zhangUserBox");
+        if(!box||!window.Zhang)return;
+        if(Zhang.API&&Zhang.API.isLoggedIn()){
+            var u=Zhang.API.getCurrentUser();
+            box.innerHTML='<div style="display:flex;align-items:center;gap:8px;">'+
+                '<div style="width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#ff6b80,#ff2442);display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:bold;">'+(u.userName||"U").charAt(0)+'</div>'+
+                '<span style="color:#ccc;font-size:12px;max-width:80px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">'+(u.userName||"")+'</span>'+
+                '<a href="javascript:void(0)" id="zhangLogoutBtn" style="color:#ff2442;font-size:11px;text-decoration:none;margin-left:auto;">退出</a>'+
+                '</div>';
+            document.getElementById("zhangLogoutBtn").addEventListener("click",function(){
+                Zhang.API.logout();Zhang.toast("已退出");setTimeout(function(){location.reload();},700);
+            });
+        }else{
+            var link=document.getElementById("zhangLoginLink");
+            if(link){
+                var p="";
+                link.href="login.html";
+            }
+        }
+    }
+    if(document.readyState==="loading"){
+        document.addEventListener("DOMContentLoaded",zhangUpdateUserBox);
+    }else{
+        zhangUpdateUserBox();
+    }
+})();
+</script>
 </body>
 </html>

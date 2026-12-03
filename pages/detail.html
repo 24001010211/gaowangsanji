@@ -1,167 +1,218 @@
-<!--
-  张凯悦 24001010211 三级项目 - 笔记详情页
--->
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>24001010211 张凯悦 - 笔记详情</title>
-    <link rel="stylesheet" href="../nfont/iconfont.css">
+    <title>笔记详情 - ZhangRed</title>
     <link rel="stylesheet" href="../css/common.css">
     <link rel="stylesheet" href="../css/detail.css">
+    <link rel="stylesheet" href="../nfont/iconfont.css">
 </head>
 <body class="zhang-body">
 
-    <div class="zhang-app-container">
-        <aside class="zhang-sidebar">
-            <div class="zhang-logo-area" onclick="location.href='../index.html'">
-                <span class="zhang-logo-icon">小红书</span>
-            </div>
-
-            <ul class="zhang-nav-menu">
-                <li class="zhang-nav-item" onclick="location.href='../index.html'">
-                    <i class="iconfont icon-shouye"></i>首页
-                </li>
-                <li class="zhang-nav-item" onclick="location.href='diandian.html'">
-                    <i class="iconfont icon-comment-v2"></i>点点 <span class="zhang-ai-tag">ai</span>
-                </li>
-                <li class="zhang-nav-item" onclick="location.href='red.html'">
-                    <i class="iconfont icon-wo"></i>RED
-                </li>
-                <li class="zhang-nav-item" onclick="location.href='live.html'">
-                    <i class="iconfont icon-live"></i>直播
-                </li>
-            </ul>
-
-            <div class="zhang-sidebar-bottom">
-                <li class="zhang-nav-item" onclick="location.href='login.html'">
-                    <i class="iconfont icon-fangdajing"></i>登录
-                </li>
-                <li class="zhang-nav-item" onclick="location.href='register.html'">
-                    <i class="iconfont icon-bianji"></i>注册
-                </li>
-            </div>
-        </aside>
-
-        <main class="zhang-main-content">
-            <div class="zhang-page-view zhang-page-detail active">
-                <header class="zhang-detail-header">
-                    <button class="zhang-detail-back" onclick="history.length > 1 ? history.back() : location.href='../index.html'">
-                        <svg viewBox="0 0 24 24" width="20" height="20" fill="#333"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
-                        返回
-                    </button>
-                    <div class="zhang-detail-search">
-                        <svg viewBox="0 0 24 24" width="18" height="18" fill="#999"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
-                        <input type="text" placeholder="搜索笔记">
-                    </div>
-                    <div class="zhang-detail-header-right">
-                        <span class="zhang-detail-category-tag" id="zhang-detail-category">穿搭</span>
-                    </div>
-                </header>
-
-                <div class="zhang-detail-body">
-                    <div class="zhang-detail-left">
-                        <div class="zhang-detail-image">
-                            <img id="zhang-detail-cover" src="../img/yifu.png" alt="笔记封面">
-                        </div>
-
-                        <div class="zhang-detail-info">
-                            <h1 class="zhang-detail-title" id="zhang-detail-title">秋冬男女生怎么穿？来LookLook</h1>
-
-                            <div class="zhang-detail-author">
-                                <div class="zhang-detail-author-avatar" id="zhang-detail-avatar">
-                                    <img src="../img/10.png" alt="">
-                                </div>
-                                <div class="zhang-detail-author-meta">
-                                    <div class="zhang-detail-author-name" id="zhang-detail-author">Louis</div>
-                                    <div class="zhang-detail-author-sub">
-                                        <span id="zhang-detail-time">2026-11-25 10:30</span>
-                                        <span class="zhang-detail-dot">·</span>
-                                        <span id="zhang-detail-views">1523 浏览</span>
-                                    </div>
-                                </div>
-                                <button class="zhang-detail-follow-btn" id="zhang-detail-follow">+ 关注</button>
-                            </div>
-
-                            <div class="zhang-detail-content" id="zhang-detail-content">
-                                这是一篇关于秋冬穿搭的笔记内容...
-                            </div>
-
-                            <div class="zhang-detail-tags" id="zhang-detail-tags">
-                                <span class="zhang-detail-tag">#秋冬穿搭</span>
-                            </div>
-
-                            <div class="zhang-detail-stats-bar">
-                                <div class="zhang-detail-stat-item">
-                                    <svg viewBox="0 0 24 24" width="16" height="16" fill="#999"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
-                                    <span id="zhang-detail-views-2">1523</span> 浏览
-                                </div>
-                                <div class="zhang-detail-stat-item">
-                                    <svg viewBox="0 0 24 24" width="16" height="16" fill="#999"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg>
-                                    <span id="zhang-detail-comment-count">0</span> 评论
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="zhang-detail-comments">
-                            <h3 class="zhang-detail-comments-title">全部评论</h3>
-                            <div class="zhang-detail-comment-input">
-                                <input type="text" placeholder="说点什么..." id="zhang-detail-cmt-input">
-                                <button onclick="zhangSubmitComment()">发送</button>
-                            </div>
-                            <div class="zhang-detail-comment-list" id="zhang-detail-cmt-list">
-                                <div class="zhang-detail-empty-comment">暂无评论，快来抢沙发～</div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <aside class="zhang-detail-right">
-                        <div class="zhang-detail-interaction">
-                            <button class="zhang-detail-interact-btn zhang-like-btn" id="zhang-detail-like-btn" onclick="zhangToggleLike()">
-                                <svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
-                                <span id="zhang-detail-like-count">2</span>
-                            </button>
-                            <button class="zhang-detail-interact-btn zhang-collect-btn" onclick="zhangToggleCollect()">
-                                <svg viewBox="0 0 24 24" width="22" height="22"><path d="M17 3H7c-1.1 0-2 .9-2 2v16l7-3 7 3V5c0-1.1-.9-2-2-2z"/></svg>
-                                <span id="zhang-detail-collect-count">45</span>
-                            </button>
-                            <button class="zhang-detail-interact-btn" onclick="location.href='login.html'">
-                                <svg viewBox="0 0 24 24" width="22" height="22"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92-1.31-2.92-2.92-2.92z"/></svg>
-                                <span>分享</span>
-                            </button>
-                        </div>
-
-                        <div class="zhang-detail-related">
-                            <h3 class="zhang-detail-related-title">相关推荐</h3>
-                            <div class="zhang-detail-related-list" id="zhang-detail-related">
-                            </div>
-                        </div>
-                    </aside>
-                </div>
-            </div>
-        </main>
+<header class="zhang-sidebar">
+    <div class="zhang-logo-area">
+        <div class="zhang-logo-icon">ZhangRed</div>
     </div>
+    <nav class="zhang-nav-menu">
+        <a href="../index.html" class="zhang-nav-item"><i class="iconfont icon-home"></i> 首页</a>
+        <a href="./diandian.html" class="zhang-nav-item"><i class="iconfont icon-search"></i> 点点</a>
+        <a href="./red.html" class="zhang-nav-item"><i class="iconfont icon-cart"></i> RED</a>
+        <a href="./live.html" class="zhang-nav-item"><i class="iconfont icon-live"></i> 直播</a>
+        <a href="./publish.html" class="zhang-nav-item"><i class="iconfont icon-plus"></i> 发布</a>
+        <a href="./notify.html" class="zhang-nav-item"><i class="iconfont icon-bell"></i> 通知</a>
+        <a href="./message.html" class="zhang-nav-item"><i class="iconfont icon-message"></i> 消息</a>
+        <a href="./me.html" class="zhang-nav-item"><i class="iconfont icon-user"></i> 我的</a>
+    </nav>
+    <div class="zhang-sidebar-bottom">
+        <div id="zhangUserBox">
+            <a href="./login.html" id="zhangLoginLink" style="color:#ff2442;font-size:13px;text-decoration:none;">登录 / 注册</a>
+        </div>
+    </div>
+</header>
 
-    <footer class="zhang-bottom-nav">
-        <div class="zhang-bottom-nav-item" onclick="location.href='../index.html'">
-            <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>首页
-        </div>
-        <div class="zhang-bottom-nav-item" onclick="location.href='red.html'">
-            <svg viewBox="0 0 24 24"><path d="M19 6h-2c0-2.76-2.24-5-5-5S7 3.24 7 6H5c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-7-3c1.66 0 3 1.34 3 3H9c0-1.66 1.34-3 3-3zm7 17H5V8h14v12z"/></svg>购物
-        </div>
-        <div class="zhang-bottom-nav-item" onclick="location.href='publish.html'">
-            <svg viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>发布
-        </div>
-        <div class="zhang-bottom-nav-item" onclick="location.href='message.html'">
-            <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H6l-2 2V4h16v12z"/></svg>消息
-        </div>
-        <div class="zhang-bottom-nav-item" onclick="location.href='me.html'">
-            <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>我
-        </div>
-    </footer>
+<main class="zhang-main-content">
+    <div class="zhang-detail-page" id="zhangDetailPage">
+        <a href="javascript:history.back()" class="zhang-detail-back">
+            <svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+            返回
+        </a>
 
-    <script src="../js/api.js"></script>
-    <script src="../js/detail.js"></script>
+        <div id="zhangDetailContent">
+            <div style="text-align:center;color:#666;padding:60px;">加载中...</div>
+        </div>
+
+        <div class="zhang-comments-section" id="zhangCommentsSection">
+            <div class="zhang-comments-title">评论 <span id="zhangCommentCount" style="color:#888;font-weight:normal;font-size:13px;"></span></div>
+            <div id="zhangCommentsList"></div>
+            <div class="zhang-comment-input-area" id="zhangCommentInput">
+                <input type="text" id="zhangCommentText" placeholder="说点什么吧~">
+                <button id="zhangCommentBtn">发送</button>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer class="zhang-bottom-nav">
+    <a href="../index.html" class="zhang-bottom-nav-item active">
+        <svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 3l9 8h-3v10h-4v-6h-4v6H6V11H3z"/></svg>
+        <span>首页</span>
+    </a>
+    <a href="./red.html" class="zhang-bottom-nav-item">
+        <svg viewBox="0 0 24 24" width="22" height="22"><path d="M7 4h10l-1.5 4h-7z M5 10h14l-1 10H6z"/></svg>
+        <span>购物</span>
+    </a>
+    <a href="./publish.html" class="zhang-bottom-nav-item">
+        <svg viewBox="0 0 24 24" width="24" height="24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6z"/></svg>
+        <span>发布</span>
+    </a>
+    <a href="./message.html" class="zhang-bottom-nav-item">
+        <svg viewBox="0 0 24 24" width="22" height="22"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
+        <span>消息</span>
+    </a>
+    <a href="./me.html" class="zhang-bottom-nav-item">
+        <svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+        <span>我</span>
+    </a>
+</footer>
+
+<script src="../js/common.js"></script>
+<script src="../js/api.js"></script>
+<script>
+(function () {
+    var noteId = Zhang.getQuery('id');
+    var isInPages = location.pathname.indexOf('/pages/') !== -1;
+
+    function zhangUpdateUserBox() {
+        var box = Zhang.$('#zhangUserBox');
+        if (Zhang.API && Zhang.API.isLoggedIn()) {
+            var u = Zhang.API.getCurrentUser();
+            box.innerHTML = '<div style="display:flex;align-items:center;gap:8px;">' +
+                '<div style="width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#ff6b80,#ff2442);display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:bold;">' + (u.userName || 'U').charAt(0) + '</div>' +
+                '<span style="color:#ccc;font-size:12px;max-width:80px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + (u.userName || '') + '</span>' +
+                '<a href="javascript:void(0)" id="zhangLogoutBtn" style="color:#ff2442;font-size:11px;text-decoration:none;margin-left:auto;">退出</a>' +
+                '</div>';
+            Zhang.$('#zhangLogoutBtn').addEventListener('click', function () {
+                Zhang.API.logout();
+                Zhang.toast('已退出登录');
+                setTimeout(function () { location.reload(); }, 800);
+            });
+        }
+    }
+    zhangUpdateUserBox();
+
+    function zhangResolveImgPath(path) {
+        if (!path) return '';
+        if (path.indexOf('http') === 0) return path;
+        if (isInPages && path.indexOf('../img/') === 0) return path.replace('../img/', '../img/');
+        if (path.indexOf('./img/') === 0) return '../img/' + path.substring(6);
+        return path;
+    }
+
+    function zhangLoadDetail() {
+        if (!noteId) {
+            Zhang.$('#zhangDetailContent').innerHTML = '<div style="text-align:center;color:#666;padding:60px;">笔记ID不存在</div>';
+            return;
+        }
+        Zhang.API.getNoteDetail(noteId).then(function (res) {
+            if (res.zhang_code !== 200 || !res.zhang_data) {
+                Zhang.$('#zhangDetailContent').innerHTML = '<div style="text-align:center;color:#666;padding:60px;">笔记不存在或已被删除</div>';
+                return;
+            }
+            var d = res.zhang_data;
+            var cover = zhangResolveImgPath(d.cover || '');
+            var authorAvatar = zhangResolveImgPath(d.authorAvatar || '');
+            var avatarHtml = authorAvatar
+                ? '<img src="' + authorAvatar + '" alt="" style="width:100%;height:100%;object-fit:cover;">'
+                : '<div style="width:100%;height:100%;background:linear-gradient(135deg,#ff6b80,#ff2442);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;font-weight:bold;">' + (d.author || '?').charAt(0) + '</div>';
+            var tagsHtml = (d.tags || []).map(function (t) { return '<span class="zhang-detail-tag">#' + Zhang.escapeHtml(t) + '</span>'; }).join('');
+
+            var html =
+                '<div class="zhang-detail-card">' +
+                '<img class="zhang-detail-img" src="' + cover + '" alt="" onerror="this.style.display=\'none\'">' +
+                '<div class="zhang-detail-body">' +
+                '<div class="zhang-detail-title">' + Zhang.escapeHtml(d.title || '') + '</div>' +
+                '<div class="zhang-detail-author">' +
+                '<div class="zhang-author-avatar">' + avatarHtml + '</div>' +
+                '<div class="zhang-detail-author-name">' + Zhang.escapeHtml(d.author || '匿名') + '</div>' +
+                '<div class="zhang-detail-meta">' + (d.createdAt || '') + ' · ' + (d.views || 0) + '浏览</div>' +
+                '</div>' +
+                '<div class="zhang-detail-content">' + Zhang.escapeHtml(d.content || '暂无内容') + '</div>' +
+                (tagsHtml ? '<div class="zhang-detail-tags">' + tagsHtml + '</div>' : '') +
+                '<div class="zhang-detail-actions">' +
+                '<button class="zhang-detail-action" id="zhangLikeBtn">' +
+                '<svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>' +
+                '<span id="zhangLikeCount">' + (d.likes || 0) + '</span>' +
+                '</button>' +
+                '<button class="zhang-detail-action" id="zhangCollectBtn">' +
+                '<svg viewBox="0 0 24 24"><path d="M17 3H7c-1.1 0-2 .9-2 2v16l7-3 7 3V5c0-1.1-.9-2-2-2z"/></svg>' +
+                '<span id="zhangCollectCount">' + (d.collects || 0) + '</span>' +
+                '</button>' +
+                '</div>' +
+                '</div></div>';
+
+            Zhang.$('#zhangDetailContent').innerHTML = html;
+
+            Zhang.$('#zhangLikeBtn').addEventListener('click', function () {
+                if (!Zhang.requireLogin('请先登录再点赞')) return;
+                var btn = this;
+                btn.classList.toggle('liked');
+                var el = Zhang.$('#zhangLikeCount');
+                var n = parseInt(el.textContent, 10) || 0;
+                el.textContent = btn.classList.contains('liked') ? (n + 1) : (n - 1);
+                Zhang.toast(btn.classList.contains('liked') ? '点赞成功' : '已取消点赞');
+            });
+
+            Zhang.$('#zhangCollectBtn').addEventListener('click', function () {
+                if (!Zhang.requireLogin('请先登录再收藏')) return;
+                var btn = this;
+                btn.classList.toggle('liked');
+                Zhang.toast(btn.classList.contains('liked') ? '收藏成功' : '已取消收藏');
+            });
+
+            zhangLoadComments();
+        });
+    }
+
+    function zhangLoadComments() {
+        var list = Zhang.$('#zhangCommentsList');
+        Zhang.$('#zhangCommentCount').textContent = '(0)';
+        var saved = Zhang.getStorage('zhang_comments_' + noteId);
+        if (saved && saved.length) {
+            list.innerHTML = saved.map(function (c) {
+                return '<div class="zhang-comment-item">' +
+                    '<div class="zhang-author-avatar"><div style="width:100%;height:100%;background:linear-gradient(135deg,#ff6b80,#ff2442);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:bold;">' + (c.user || 'U').charAt(0) + '</div></div>' +
+                    '<div class="zhang-comment-body">' +
+                    '<div class="zhang-comment-name">' + Zhang.escapeHtml(c.user) + ' <span style="color:#555;font-size:11px;">' + c.time + '</span></div>' +
+                    '<div class="zhang-comment-text">' + Zhang.escapeHtml(c.text) + '</div>' +
+                    '</div></div>';
+            }).join('');
+            Zhang.$('#zhangCommentCount').textContent = '(' + saved.length + ')';
+        }
+    }
+
+    Zhang.$('#zhangCommentBtn').addEventListener('click', function () {
+        if (!Zhang.requireLogin('请先登录再评论')) return;
+        var input = Zhang.$('#zhangCommentText');
+        var text = input.value.trim();
+        if (!text) { Zhang.toast('评论不能为空'); return; }
+        var user = Zhang.API.getCurrentUser() || { userName: '游客' };
+        var saved = Zhang.getStorage('zhang_comments_' + noteId) || [];
+        var now = new Date();
+        var timeStr = now.getMonth() + 1 + '-' + now.getDate() + ' ' + now.getHours() + ':' + String(now.getMinutes()).padStart(2, '0');
+        saved.unshift({ user: user.userName || '游客', text: text, time: timeStr });
+        Zhang.setStorage('zhang_comments_' + noteId, saved);
+        input.value = '';
+        zhangLoadComments();
+        Zhang.toast('评论成功');
+    });
+
+    Zhang.$('#zhangCommentText').addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') Zhang.$('#zhangCommentBtn').click();
+    });
+
+    zhangLoadDetail();
+})();
+</script>
 </body>
 </html>

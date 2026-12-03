@@ -1,4 +1,4 @@
-<!--
+﻿<!--
   张凯悦 24001010211 三级项目 - 发布页（创作服务平台）
   100%还原原始三级项目.html发布页结构，仅类名加zhang-前缀
 -->
@@ -29,8 +29,17 @@
                 <li class="zhang-nav-item" onclick="location.href='me.html'"><i class="iconfont icon-wo"></i>我</li>
             </ul>
             <div class="zhang-sidebar-bottom">
-                <li class="zhang-nav-item" style="font-size: 14px; color: #aaa;"><i class="iconfont icon-gengduo"></i>更多</li>
-                <li class="zhang-nav-item" style="font-size: 14px; color: #aaa;"><i class="iconfont icon-guanyu"></i>关于我们</li>
+                <div id="zhangUserBox" style="padding:10px 12px;border-top:1px solid rgba(255,255,255,0.06);margin-bottom:8px;">
+                    <a href="#" id="zhangLoginLink" style="color:#ff2442;font-size:13px;text-decoration:none;">登录 / 注册</a>
+                </div>
+                <li class="zhang-nav-item" style="font-size: 14px; color: #aaa;">
+                    <i class="iconfont icon-gengduo"></i>
+                    更多
+                </li>
+                <li class="zhang-nav-item" style="font-size: 14px; color: #aaa;">
+                    <i class="iconfont icon-guanyu"></i>
+                    关于我们
+                </li>
             </div>
         </aside>
 
@@ -73,13 +82,13 @@
                         返回社区
                     </div>
 
-                    <header><div class="zhang-pub-header">
+                    <div class="zhang-pub-header">
                         <div class="zhang-pub-user-info">
                             <div class="zhang-pub-user-avatar"></div>
                             <span>小红薯6A308235</span>
                             <svg viewBox="0 0 24 24" width="16" height="16" fill="#999"><path d="M7 10l5 5 5-5z"/></svg>
                         </div>
-                    </div></header>
+                    </div>
 
                     <div class="zhang-pub-content">
                         <div class="zhang-pub-alert">
@@ -146,5 +155,48 @@
             });
         });
     </script>
+<script>
+(function(){
+    document.addEventListener('DOMContentLoaded', function(){
+        if(window.Zhang && Zhang.API && !Zhang.API.isLoggedIn()){
+            Zhang.toast('请先登录后再访问此页面');
+            var p = location.pathname.indexOf('/pages/')!==-1 ? './' : './pages/';
+            setTimeout(function(){ location.href = p + 'login.html'; }, 1200);
+        }
+    });
+})();
+</script>
+<script src="../js/common.js"></script>
+<script src="../js/api.js"></script>
+<script>
+(function(){
+    function zhangUpdateUserBox(){
+        var box=document.getElementById("zhangUserBox");
+        if(!box||!window.Zhang)return;
+        if(Zhang.API&&Zhang.API.isLoggedIn()){
+            var u=Zhang.API.getCurrentUser();
+            box.innerHTML='<div style="display:flex;align-items:center;gap:8px;">'+
+                '<div style="width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#ff6b80,#ff2442);display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:bold;">'+(u.userName||"U").charAt(0)+'</div>'+
+                '<span style="color:#ccc;font-size:12px;max-width:80px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">'+(u.userName||"")+'</span>'+
+                '<a href="javascript:void(0)" id="zhangLogoutBtn" style="color:#ff2442;font-size:11px;text-decoration:none;margin-left:auto;">退出</a>'+
+                '</div>';
+            document.getElementById("zhangLogoutBtn").addEventListener("click",function(){
+                Zhang.API.logout();Zhang.toast("已退出");setTimeout(function(){location.reload();},700);
+            });
+        }else{
+            var link=document.getElementById("zhangLoginLink");
+            if(link){
+                var p="";
+                link.href="login.html";
+            }
+        }
+    }
+    if(document.readyState==="loading"){
+        document.addEventListener("DOMContentLoaded",zhangUpdateUserBox);
+    }else{
+        zhangUpdateUserBox();
+    }
+})();
+</script>
 </body>
 </html>

@@ -1,97 +1,109 @@
-<!--
-  张凯悦 24001010211 三级项目 - 登录页
--->
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>24001010211 张凯悦 - 登录</title>
-    <link rel="stylesheet" href="../nfont/iconfont.css">
+    <title>登录 - ZhangRed</title>
     <link rel="stylesheet" href="../css/common.css">
     <link rel="stylesheet" href="../css/login.css">
+    <link rel="stylesheet" href="../nfont/iconfont.css">
 </head>
-<body class="zhang-body zhang-login-body">
+<body class="zhang-auth-body">
+    <header style="display:none;"></header>
 
-    <header class="zhang-login-header">
-        <div class="zhang-login-logo" onclick="location.href='../index.html'">
-            <span class="zhang-logo-icon">小红书</span>
+    <main class="zhang-auth-card">
+        <div class="zhang-auth-logo">
+            <div class="zhang-logo-icon">ZhangRed</div>
+            <div class="zhang-auth-title">欢迎回来</div>
         </div>
-        <div class="zhang-login-nav">
-            <a href="../index.html">返回首页</a>
-            <span class="zhang-login-nav-sep">|</span>
-            <a href="register.html">注册账号</a>
-        </div>
-    </header>
 
-    <main class="zhang-login-main">
-        <div class="zhang-login-card">
-            <div class="zhang-login-card-header">
-                <h1>欢迎来到小红书</h1>
-                <p>登录后发现更多有趣内容</p>
+        <form id="zhangLoginForm" class="zhang-auth-form" novalidate>
+            <div class="zhang-form-group">
+                <label for="zhangUsername">用户名</label>
+                <input type="text" id="zhangUsername" name="username" placeholder="请输入用户名" autocomplete="username">
+                <div class="zhang-form-error" id="zhangUsernameErr"></div>
             </div>
 
-            <form class="zhang-login-form" onsubmit="return zhangDoLogin(event)">
-                <div class="zhang-login-field">
-                    <label>手机号 / 用户名</label>
-                    <div class="zhang-login-input-wrap">
-                        <input type="text" id="zhang-login-account" placeholder="请输入手机号或用户名" autocomplete="username">
-                    </div>
-                </div>
+            <div class="zhang-form-group">
+                <label for="zhangPassword">密码</label>
+                <input type="password" id="zhangPassword" name="password" placeholder="请输入密码" autocomplete="current-password">
+                <div class="zhang-form-error" id="zhangPasswordErr"></div>
+            </div>
 
-                <div class="zhang-login-field">
-                    <label>密码</label>
-                    <div class="zhang-login-input-wrap">
-                        <input type="password" id="zhang-login-password" placeholder="请输入密码" autocomplete="current-password">
-                        <button type="button" class="zhang-login-pwd-toggle" onclick="zhangTogglePwd('zhang-login-password', this)">
-                            <svg viewBox="0 0 24 24" width="20" height="20" fill="#999"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
-                        </button>
-                    </div>
-                </div>
+            <button type="submit" class="zhang-auth-btn" id="zhangLoginBtn">登 录</button>
+        </form>
 
-                <div class="zhang-login-options">
-                    <label class="zhang-login-remember">
-                        <input type="checkbox" id="zhang-login-remember">
-                        <span>记住我</span>
-                    </label>
-                    <a href="#" class="zhang-login-forgot">忘记密码？</a>
-                </div>
-
-                <button type="submit" class="zhang-login-btn">登 录</button>
-
-                <div class="zhang-login-msg" id="zhang-login-msg"></div>
-
-                <div class="zhang-login-divider">
-                    <span>其他登录方式</span>
-                </div>
-
-                <div class="zhang-login-social">
-                    <button type="button" class="zhang-login-social-btn" title="微信登录">
-                        <svg viewBox="0 0 24 24" width="24" height="24" fill="#07C160"><path d="M8.691 2C4.443 2 1 4.92 1 8.536c0 2.09 1.107 3.973 2.836 5.196L3 16.062l2.372-1.24c.613.17 1.26.275 1.93.305-.11-.383-.17-.784-.17-1.2 0-2.82 2.7-5.11 6.032-5.11.134 0 .266.006.397.016C13.082 4.02 11.046 2 8.691 2zm-2.47 3.214c.518 0 .938.42.938.938 0 .518-.42.938-.938.938-.518 0-.938-.42-.938-.938 0-.518.42-.938.938-.938zm4.946 0c.518 0 .938.42.938.938 0 .518-.42.938-.938.938-.518 0-.938-.42-.938-.938 0-.518.42-.938.938-.938zM14.625 9c-3.028 0-5.484 2.077-5.484 4.638 0 2.56 2.456 4.638 5.484 4.638.616 0 1.206-.086 1.755-.246L18.5 19.5l-.47-1.42c1.378-.96 2.27-2.43 2.27-4.042C20.3 11.077 17.653 9 14.625 9zm-1.844 2.214c.423 0 .766.343.766.766s-.343.766-.766.766-.766-.343-.766-.766.343-.766.766-.766zm3.688 0c.423 0 .766.343.766.766s-.343.766-.766.766-.766-.343-.766-.766.343-.766.766-.766z"/></svg>
-                    </button>
-                    <button type="button" class="zhang-login-social-btn" title="QQ登录">
-                        <svg viewBox="0 0 24 24" width="24" height="24" fill="#12B7F5"><path d="M12.003 0C5.376 0 .031 5.345.031 11.973c0 6.627 5.345 11.972 11.972 11.972 6.627 0 11.972-5.345 11.972-11.972C23.975 5.345 18.63 0 12.003 0zm5.388 15.96c-.32.72-1.08 1.3-2.14 1.62-.3.09-.61.15-.94.18-.76.06-1.47-.04-2.11-.29-.64.25-1.35.35-2.11.29-.33-.03-.64-.09-.94-.18-1.06-.32-1.82-.9-2.14-1.62-.16-.36-.18-.76-.06-1.14.12-.38.37-.7.71-.9.2-.12.42-.19.66-.2.24-.01.47.03.68.13-.36-.8-.54-1.68-.54-2.62 0-.94.18-1.82.54-2.62-.21.1-.44.14-.68.13-.24-.01-.46-.08-.66-.2-.34-.2-.59-.52-.71-.9-.12-.38-.1-.78.06-1.14.32-.72 1.08-1.3 2.14-1.62.3-.09.61-.15.94-.18.76-.06 1.47.04 2.11.29.64-.25 1.35-.35 2.11-.29.33.03.64.09.94.18 1.06.32 1.82.9 2.14 1.62.16.36.18.76.06 1.14-.12.38-.37.7-.71.9-.2.12-.42.19-.66.2-.24.01-.47-.03-.68-.13.36.8.54 1.68.54 2.62 0 .94-.18 1.82-.54 2.62.21-.1.44-.14.68-.13.24.01.46.08.66.2.34.2.59.52.71.9.12.38.1.78-.06 1.14z"/></svg>
-                    </button>
-                    <button type="button" class="zhang-login-social-btn" title="微博登录">
-                        <svg viewBox="0 0 24 24" width="24" height="24" fill="#E6162D"><path d="M10.098 20c-4.612 0-8.35-2.738-8.35-6.116 0-1.812 1.02-3.852 2.76-5.754C7.562 5.738 9.916 4.636 11.44 4.9c.688.12.944.74.572 1.38-.06.104-.12.208-.188.312.476.156.928.364 1.352.628 2.276 1.416 3.744 3.648 3.744 6.164C16.92 17.148 13.852 20 10.098 20zm11.874-10.272c-.16-.048-2.828-.908-2.828-.908.392-1.16.56-2.148.56-3.036 0-2.048-1.02-3.22-2.844-3.22-.98 0-1.968.392-2.956 1.176-1.184.944-2.416 2.328-3.648 4.108 0 0-1.424-.48-2.928-.168-.676.14-1.084.22-1.084.22-.228.064-.408.276-.428.524-.02.248.144.472.368.52.08.016 2.064.4 2.064.4-.756 1.22-1.344 2.516-1.752 3.872-1.812-.84-3.036-2.104-3.12-3.448.272-.028.532-.092.776-.188.756-.296 1.12-.976.812-1.524-.288-.512-.988-.728-1.556-.488-1.076.452-1.848 1.56-1.696 2.916.252 2.24 3.04 4.16 6.328 4.284.152.008.308.016.468.016 3.748 0 6.88-2.44 7.636-5.776 1.52-.064 2.92-.452 3.864-1.084.696-.468 1.16-.988 1.16-1.524 0-.48-.376-.9-.928-1.028zM6.942 13.96c.784.688 1.944.984 3.164.812 1.22-.172 2.276-.84 2.892-1.836.616-.996.684-2.176.184-3.132-.784-.688-1.944-.984-3.164-.812-1.22.172-2.276.84-2.892 1.836-.616.996-.684 2.176-.184 3.132z"/></svg>
-                    </button>
-                </div>
-
-                <p class="zhang-login-agree">
-                    登录即代表您同意
-                    <a href="#">《用户协议》</a>
-                    和
-                    <a href="#">《隐私政策》</a>
-                </p>
-            </form>
+        <div class="zhang-auth-footer">
+            <span>还没有账号？</span>
+            <a href="./register.html">立即注册</a>
+        </div>
+        <div class="zhang-auth-back">
+            <a href="../index.html">← 返回首页</a>
         </div>
     </main>
 
-    <footer class="zhang-login-footer">
-        <p>© 2025 张凯悦 24001010211 高级网页设计三级项目 · 小红书模仿站</p>
-    </footer>
+    <footer style="display:none;"></footer>
 
+    <script src="../js/common.js"></script>
     <script src="../js/api.js"></script>
-    <script src="../js/login.js"></script>
+    <script>
+    (function () {
+        var form = Zhang.$('#zhangLoginForm');
+        var usernameEl = Zhang.$('#zhangUsername');
+        var passwordEl = Zhang.$('#zhangPassword');
+        var usernameErr = Zhang.$('#zhangUsernameErr');
+        var passwordErr = Zhang.$('#zhangPasswordErr');
+        var submitBtn = Zhang.$('#zhangLoginBtn');
+
+        function zhangValidateUsername() {
+            var v = usernameEl.value.trim();
+            if (!v) { usernameErr.textContent = '请输入用户名'; usernameEl.classList.add('zhang-error'); return false; }
+            if (v.length < 2) { usernameErr.textContent = '用户名至少2个字符'; usernameEl.classList.add('zhang-error'); return false; }
+            usernameErr.textContent = ''; usernameEl.classList.remove('zhang-error'); return true;
+        }
+
+        function zhangValidatePassword() {
+            var v = passwordEl.value;
+            if (!v) { passwordErr.textContent = '请输入密码'; passwordEl.classList.add('zhang-error'); return false; }
+            if (v.length < 6) { passwordErr.textContent = '密码至少6位'; passwordEl.classList.add('zhang-error'); return false; }
+            passwordErr.textContent = ''; passwordEl.classList.remove('zhang-error'); return true;
+        }
+
+        usernameEl.addEventListener('blur', zhangValidateUsername);
+        passwordEl.addEventListener('blur', zhangValidatePassword);
+
+        form.addEventListener('submit', function (e) {
+            e.preventDefault();
+            var ok1 = zhangValidateUsername();
+            var ok2 = zhangValidatePassword();
+            if (!ok1 || !ok2) return;
+
+            submitBtn.disabled = true;
+            submitBtn.textContent = '登录中...';
+
+            Zhang.API.login(usernameEl.value.trim(), passwordEl.value).then(function (res) {
+                if (res.zhang_code === 200) {
+                    Zhang.toast('登录成功，欢迎回来！');
+                    var redirect = Zhang.getQuery('redirect');
+                    setTimeout(function () {
+                        if (redirect) {
+                            location.href = redirect;
+                        } else {
+                            location.href = '../index.html';
+                        }
+                    }, 800);
+                } else {
+                    Zhang.toast(res.zhang_msg || '登录失败');
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = '登 录';
+                }
+            }).catch(function () {
+                Zhang.toast('网络异常，请稍后重试');
+                submitBtn.disabled = false;
+                submitBtn.textContent = '登 录';
+            });
+        });
+    })();
+    </script>
 </body>
 </html>

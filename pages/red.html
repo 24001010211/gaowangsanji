@@ -1,4 +1,4 @@
-<!--
+﻿<!--
   张凯悦 24001010211 三级项目 - RED购物页
   100%还原原始三级项目.html RED页结构，仅类名加zhang-前缀
 -->
@@ -56,6 +56,9 @@
             </ul>
 
             <div class="zhang-sidebar-bottom">
+                <div id="zhangUserBox" style="padding:10px 12px;border-top:1px solid rgba(255,255,255,0.06);margin-bottom:8px;">
+                    <a href="#" id="zhangLoginLink" style="color:#ff2442;font-size:13px;text-decoration:none;">登录 / 注册</a>
+                </div>
                 <li class="zhang-nav-item" style="font-size: 14px; color: #aaa;">
                     <i class="iconfont icon-gengduo"></i>
                     更多
@@ -72,7 +75,6 @@
             
             <!-- ============ RED页面 ============ -->
             <div class="zhang-page-view zhang-page-red active">
-            <header>
                 <div class="zhang-header-search">
                     <svg viewBox="0 0 24 24" style="width: 20px; height: 20px; fill: #888;"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
                     <input type="text" placeholder="我在小红书搞装修">
@@ -99,7 +101,6 @@
                     <div class="zhang-tab-item">健身</div>
                     <div class="zhang-tab-item">视频</div>
                 </div>
-            </header>
 
                 <div class="zhang-feed-container">
                     <div class="zhang-card"><div class="zhang-card-img-wrapper"><img src="" alt="RED图片1"></div><div class="zhang-card-info"><div class="zhang-card-title">想喝什么茶我帮你种</div><div class="zhang-card-footer"><div class="zhang-author-info"><div class="zhang-author-avatar"><img src="" alt="" style="background:#555;"></div><span class="zhang-author-name">茶的阿芳</span></div><div class="zhang-like-info"><svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg> 58</div></div></div></div>
@@ -153,5 +154,37 @@
             });
         });
     </script>
+<script src="../js/common.js"></script>
+<script src="../js/api.js"></script>
+<script>
+(function(){
+    function zhangUpdateUserBox(){
+        var box=document.getElementById("zhangUserBox");
+        if(!box||!window.Zhang)return;
+        if(Zhang.API&&Zhang.API.isLoggedIn()){
+            var u=Zhang.API.getCurrentUser();
+            box.innerHTML='<div style="display:flex;align-items:center;gap:8px;">'+
+                '<div style="width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#ff6b80,#ff2442);display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:bold;">'+(u.userName||"U").charAt(0)+'</div>'+
+                '<span style="color:#ccc;font-size:12px;max-width:80px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">'+(u.userName||"")+'</span>'+
+                '<a href="javascript:void(0)" id="zhangLogoutBtn" style="color:#ff2442;font-size:11px;text-decoration:none;margin-left:auto;">退出</a>'+
+                '</div>';
+            document.getElementById("zhangLogoutBtn").addEventListener("click",function(){
+                Zhang.API.logout();Zhang.toast("已退出");setTimeout(function(){location.reload();},700);
+            });
+        }else{
+            var link=document.getElementById("zhangLoginLink");
+            if(link){
+                var p="";
+                link.href="login.html";
+            }
+        }
+    }
+    if(document.readyState==="loading"){
+        document.addEventListener("DOMContentLoaded",zhangUpdateUserBox);
+    }else{
+        zhangUpdateUserBox();
+    }
+})();
+</script>
 </body>
 </html>

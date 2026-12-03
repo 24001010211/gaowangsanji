@@ -1,7 +1,7 @@
 /*
  * 张凯悦 24001010211
- * 2026-11-30
- * common.js - 公共工具函数
+ * 2026-12-03
+ * common.js - 公共工具函数（统一 zhang- 前缀）
  */
 
 (function (Zhang) {
@@ -97,19 +97,30 @@
             var title = Zhang.escapeHtml(item.title);
             var author = Zhang.escapeHtml(item.author);
             var likes = Zhang.formatCount(item.likes || 0);
-            var avatarHtml = item.authorAvatar
+            var avatarHtml = item.authorAvatar && item.authorAvatar !== ''
                 ? '<img src="' + item.authorAvatar + '" alt="" style="width:100%;height:100%;object-fit:cover;">'
                 : '<div style="width:100%;height:100%;background:linear-gradient(135deg,#ff6b80,#ff2442);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:bold;">' + author.charAt(0) + '</div>';
-            return '<a class="ZhangCard" href="' + detailHref + item.id + '">' +
-                '<div class="ZhangCardImgWrapper"><img src="' + cover + '" alt="" onerror="this.style.display=\'none\';this.parentNode.style.background=\'linear-gradient(135deg,#ff6b8033,#ff244233)\';"></div>' +
-                '<div class="ZhangCardInfo">' +
-                '<div class="ZhangCardTitle">' + title + '</div>' +
-                '<div class="ZhangCardFooter">' +
-                '<div class="ZhangAuthorInfo"><div class="ZhangAuthorAvatar">' + avatarHtml + '</div><span class="ZhangAuthorName">' + author + '</span></div>' +
-                '<div class="ZhangLikeInfo"><svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg> ' + likes + '</div>' +
+            return '<a class="zhang-card" href="' + detailHref + item.id + '">' +
+                '<div class="zhang-card-img-wrapper"><img src="' + cover + '" alt="" onerror="this.style.display=\'none\';this.parentNode.style.background=\'linear-gradient(135deg,#ff6b8033,#ff244233)\';"></div>' +
+                '<div class="zhang-card-info">' +
+                '<div class="zhang-card-title">' + title + '</div>' +
+                '<div class="zhang-card-footer">' +
+                '<div class="zhang-author-info"><div class="zhang-author-avatar">' + avatarHtml + '</div><span class="zhang-author-name">' + author + '</span></div>' +
+                '<div class="zhang-like-info"><svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg> ' + likes + '</div>' +
                 '</div></div></a>';
         }).join('');
         container.innerHTML = html;
+    };
+
+    Zhang.requireLogin = function (redirectMsg) {
+        if (Zhang.API && Zhang.API.isLoggedIn && Zhang.API.isLoggedIn()) {
+            return true;
+        }
+        if (redirectMsg) Zhang.toast(redirectMsg);
+        var isInPages = location.pathname.indexOf('/pages/') !== -1;
+        var loginUrl = (isInPages ? './login.html' : './pages/login.html') + '?redirect=' + encodeURIComponent(location.pathname + location.search);
+        setTimeout(function () { location.href = loginUrl; }, 1200);
+        return false;
     };
 
     window.Zhang = Zhang;

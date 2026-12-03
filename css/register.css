@@ -1,254 +1,51 @@
 /*
-  张凯悦 24001010211 三级项目 - 注册页样式
-*/
+ * 张凯悦 24001010211
+ * 2026-12-03
+ * 注册页专属样式（与登录页共享 login.css 的基础样式）
+ */
 
-.zhang-register-body {
-    min-height: 100vh;
-    background: linear-gradient(135deg, #fff7e6 0%, #fff1f0 50%, #f9f0ff 100%);
-    display: flex;
-    flex-direction: column;
-}
-
-.zhang-register-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 20px 40px;
-}
-
-.zhang-register-logo .zhang-logo-icon {
-    font-family: "Mermaid", "SentyZHAo", "STXingkai", cursive;
-    font-size: 28px;
-    font-weight: bold;
-    color: #ff2442;
-    cursor: pointer;
-    letter-spacing: 2px;
-}
-
-.zhang-register-nav {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    font-size: 14px;
-}
-
-.zhang-register-nav a {
-    color: #333;
-    text-decoration: none;
-    transition: color .2s;
-}
-
-.zhang-register-nav a:hover {
-    color: #ff2442;
-}
-
-.zhang-register-nav-sep {
-    color: #ccc;
-}
-
-.zhang-register-main {
-    flex: 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 40px 20px;
-}
-
-.zhang-register-card {
-    width: 100%;
-    max-width: 440px;
-    background: #fff;
-    border-radius: 16px;
-    box-shadow: 0 12px 40px rgba(255, 36, 66, 0.08),
-                0 4px 12px rgba(0, 0, 0, 0.04);
-    padding: 44px 40px 36px;
-}
-
-.zhang-register-card-header {
-    text-align: center;
-    margin-bottom: 32px;
-}
-
-.zhang-register-card-header h1 {
-    font-size: 24px;
-    font-weight: 600;
-    color: #333;
-    margin: 0 0 8px;
-}
-
-.zhang-register-card-header p {
-    font-size: 14px;
-    color: #888;
-    margin: 0;
-}
-
-.zhang-register-form {
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
-}
-
-.zhang-register-field {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-}
-
-.zhang-register-field label {
-    font-size: 13px;
-    font-weight: 500;
-    color: #666;
-}
-
-.zhang-register-input-wrap {
-    position: relative;
-    border: 1px solid #e8e8e8;
-    border-radius: 8px;
-    transition: border-color .2s;
-    background: #fafafa;
-}
-
-.zhang-register-input-wrap:focus-within {
-    border-color: #ff2442;
-    background: #fff;
-}
-
-.zhang-register-input-wrap input {
-    width: 100%;
-    height: 42px;
-    padding: 0 14px;
-    border: none;
-    outline: none;
-    font-size: 14px;
-    background: transparent;
-}
-
-.zhang-register-input-wrap .zhang-register-pwd-toggle {
-    position: absolute;
-    right: 8px;
-    top: 50%;
-    transform: translateY(-50%);
-    background: none;
-    border: none;
-    cursor: pointer;
-    padding: 6px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.zhang-register-code-wrap {
-    display: flex;
-    align-items: center;
-}
-
-.zhang-register-code-wrap input {
-    flex: 1;
-}
-
-.zhang-register-code-btn {
-    flex-shrink: 0;
-    height: 34px;
-    margin-right: 4px;
-    padding: 0 14px;
-    border: none;
-    border-radius: 6px;
-    background: #fff0f0;
-    color: #ff2442;
-    font-size: 13px;
-    cursor: pointer;
-    white-space: nowrap;
-    transition: background .2s;
-}
-
-.zhang-register-code-btn:hover:not(:disabled) {
-    background: #ffe0e0;
-}
-
-.zhang-register-code-btn:disabled {
-    background: #f5f5f5;
-    color: #bbb;
-    cursor: not-allowed;
-}
-
-.zhang-register-agree-check {
-    display: flex;
-    align-items: flex-start;
-    gap: 8px;
-    font-size: 12px;
-    color: #999;
-    cursor: pointer;
-    line-height: 1.6;
-    margin: 4px 0 2px;
-}
-
-.zhang-register-agree-check input[type="checkbox"] {
-    accent-color: #ff2442;
-    margin-top: 2px;
-    cursor: pointer;
-}
-
-.zhang-register-agree-check a {
-    color: #ff2442;
-    text-decoration: none;
-}
-
-.zhang-register-btn {
-    width: 100%;
-    height: 44px;
-    background: linear-gradient(135deg, #ff2442 0%, #ff6b81 100%);
-    color: #fff;
-    border: none;
-    border-radius: 22px;
-    font-size: 15px;
-    font-weight: 600;
-    letter-spacing: 2px;
-    cursor: pointer;
-    transition: transform .15s, box-shadow .2s;
-    box-shadow: 0 4px 12px rgba(255, 36, 66, 0.25);
+.zhang-auth-form .zhang-auth-btn {
     margin-top: 4px;
 }
 
-.zhang-register-btn:hover {
-    transform: translateY(-1px);
-    box-shadow: 0 6px 16px rgba(255, 36, 66, 0.35);
+.zhang-password-strength {
+    display: flex;
+    gap: 4px;
+    margin-top: 4px;
 }
 
-.zhang-register-btn:active {
-    transform: translateY(0);
+.zhang-password-strength span {
+    flex: 1;
+    height: 3px;
+    border-radius: 2px;
+    background-color: #333;
+    transition: background-color 0.2s;
 }
 
-.zhang-register-btn:disabled {
-    background: #ccc;
-    box-shadow: none;
-    cursor: not-allowed;
-    transform: none;
-}
+.zhang-password-strength.weak span:nth-child(1) { background-color: #ff6b6b; }
+.zhang-password-strength.medium span:nth-child(1),
+.zhang-password-strength.medium span:nth-child(2) { background-color: #ffaa00; }
+.zhang-password-strength.strong span { background-color: #52c41a; }
 
-.zhang-register-msg {
-    min-height: 18px;
-    font-size: 13px;
-    text-align: center;
-    color: #ff2442;
-}
-
-.zhang-register-msg.success {
-    color: #52c41a;
-}
-
-.zhang-register-footer {
-    text-align: center;
-    padding: 20px;
+.zhang-agree-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
     font-size: 12px;
-    color: #bbb;
+    color: #888;
 }
 
-@media (max-width: 480px) {
-    .zhang-register-card {
-        padding: 32px 22px 26px;
-    }
+.zhang-agree-row input[type="checkbox"] {
+    width: 14px;
+    height: 14px;
+    accent-color: #ff2442;
+}
 
-    .zhang-register-header {
-        padding: 16px 20px;
-    }
+.zhang-agree-row a {
+    color: #ff2442;
+    text-decoration: none;
+}
+
+.zhang-agree-row a:hover {
+    text-decoration: underline;
 }
