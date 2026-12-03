@@ -147,6 +147,9 @@ async function handleAPI(req, res, pathname, query) {
         }
         const newUser = { id: 'user_' + Date.now(), userName: body.username, avatar: '', password: body.password };
         users.push(newUser);
+        try {
+            fs.writeFileSync(path.join(ROOT, 'data', 'users.json'), JSON.stringify(raw, null, 2), 'utf-8');
+        } catch (e) { console.error('[register] write file error:', e); }
         return sendJSON(res, 200, '注册成功', { token: 'zhang_token_' + Date.now(), user: newUser });
     }
 

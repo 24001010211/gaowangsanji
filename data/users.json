@@ -1,37 +1,43 @@
 {
-    "zhang_code": 200,
-    "zhang_msg": "success",
-    "zhang_data": {
-        "currentUser": {
-            "id": "user_me",
-            "userName": "小红薯6A308235",
-            "userId": "63014118596",
-            "avatar": "./img/10.png",
-            "bio": "还没有简介",
-            "follows": 0,
-            "fans": 0,
-            "likesCollects": 0
-        },
-        "allUsers": [
-            {
-                "id": "user_001",
-                "userName": "Louis",
-                "avatar": "",
-                "password": "zhang123"
-            },
-            {
-                "id": "user_002",
-                "userName": "阿黛",
-                "avatar": "./img/7.png",
-                "password": "zhang123"
-            },
-            {
-                "id": "user_me",
-                "userName": "小红薯6A308235",
-                "userId": "63014118596",
-                "avatar": "./img/10.png",
-                "password": "zhang123"
-            }
-        ]
-    }
+  "zhang_code": 200,
+  "zhang_msg": "success",
+  "zhang_data": {
+    "currentUser": {
+      "id": "user_me",
+      "userName": "小红薯6A308235",
+      "userId": "63014118596",
+      "avatar": "./img/10.png",
+      "bio": "还没有简介",
+      "follows": 0,
+      "fans": 0,
+      "likesCollects": 0
+    },
+    "allUsers": [
+      {
+        "id": "user_001",
+        "userName": "Louis",
+        "avatar": "",
+        "password": "zhang123"
+      },
+      {
+        "id": "user_002",
+        "userName": "阿黛",
+        "avatar": "./img/7.png",
+        "password": "zhang123"
+      },
+      {
+        "id": "user_me",
+        "userName": "小红薯6A308235",
+        "userId": "63014118596",
+        "avatar": "./img/10.png",
+        "password": "zhang123"
+      },
+      {
+        "id": "user_1796288637186",
+        "userName": "zhangkaiyue",
+        "avatar": "",
+        "password": "123456"
+      }
+    ]
+  }
 }
