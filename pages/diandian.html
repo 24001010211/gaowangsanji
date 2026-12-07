@@ -8,7 +8,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>24001010211 张凯悦 三级项目报告 - 点点AI</title>
-    <link rel="stylesheet" href="../nfont/iconfont.css">
+    <link rel="stylesheet" href="../fonts/iconfont.css">
     <link rel="stylesheet" href="../css/zhangkaiyue.css">
     </head>
 <body class="zhang-body">
@@ -45,44 +45,38 @@
                 </li>
             </ul>
             <div class="zhang-sidebar-bottom">
-                <div id="zhangUserBox" style="padding:10px 12px;border-top:1px solid rgba(255,255,255,0.06);margin-bottom:8px;">
-                    <a href="#" id="zhangLoginLink" style="color:#ff2442;font-size:13px;text-decoration:none;">登录 / 注册</a>
+                <div class="zhang-nav-item" style="font-size:14px;color:#aaa;">
+                    <i class="iconfont icon-gengduo"></i>更多
                 </div>
-                <li class="zhang-nav-item" style="font-size: 14px; color: #aaa;">
-                    <i class="iconfont icon-gengduo"></i>
-                    更多
-                </li>
-                <li class="zhang-nav-item" style="font-size: 14px; color: #aaa;">
-                    <i class="iconfont icon-guanyu"></i>
-                    关于我们
-                </li>
+                <div class="zhang-nav-item" style="font-size:14px;color:#aaa;">
+                    <i class="iconfont icon-guanyu"></i>关于我们
+                </div>
             </div>
         </aside>
 
         <main class="zhang-main-content">
             <div class="zhang-page-view zhang-page-diandian active">
                 <div class="zhang-dian-header-toggle">
-                    <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg>
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg>
                 </div>
                 <div class="zhang-dian-title-container">
-                    <span class="zhang-dian-dot"></span>
-                    <h1>下午好，想探索些什么？</h1>
+                    <h1>你好，有什么可以帮你的吗？</h1>
+                </div>
+                <div class="zhang-dian-chat-area" id="zhangDiandianArea">
+                    <div class="zhang-dian-welcome" id="zhangDiandianWelcome">
+                        <div class="zhang-dian-welcome-text">点点 AI 为你解答穿搭、美妆、美食、生活等各类问题～</div>
+                    </div>
                 </div>
                 <div class="zhang-dian-input-wrapper">
                     <div class="zhang-dian-input-box">
-                        <input type="text" placeholder="家用空气炸锅容量和功能怎么选不踩雷？">
+                        <input type="text" id="zhangDiandianInput" placeholder="发消息...">
                         <div class="zhang-input-actions">
                             <svg viewBox="0 0 24 24" class="zhang-icon-plus"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
-                            <div class="zhang-btn-send">
+                            <div class="zhang-btn-send" id="zhangDiandianSendBtn">
                                 <svg viewBox="0 0 24 24" class="zhang-icon-arrow-up"><path d="M4 12l1.41 1.41L11 7.83V20h2V7.83l5.58 5.59L20 12l-8-8-8 8z"/></svg>
                             </div>
                         </div>
                     </div>
-                </div>
-                <div class="zhang-dian-suggestions">
-                    <div class="zhang-suggestion-pill">换季时衣物怎么收纳，比较省空间？</div>
-                    <div class="zhang-suggestion-pill">忙的时候，怎么兼顾关系维护和个人节奏</div>
-                    <div class="zhang-suggestion-pill">推荐几款适合家庭使用的除螨仪</div>
                 </div>
             </div>
         </main>
@@ -97,6 +91,7 @@
     </nav>
 <script src="../js/common.js"></script>
 <script src="../js/api.js"></script>
+<script src="../js/diandian.js"></script>
 <script>
 (function(){
     function zhangUpdateUserBox(){

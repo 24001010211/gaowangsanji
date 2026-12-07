@@ -97,11 +97,12 @@
             var title = Zhang.escapeHtml(item.title);
             var author = Zhang.escapeHtml(item.author);
             var likes = Zhang.formatCount(item.likes || 0);
+            var overlayHtml = item.overlay ? '<div class="zhang-card-overlay">' + Zhang.escapeHtml(item.overlay) + '</div>' : '';
             var avatarHtml = item.authorAvatar && item.authorAvatar !== ''
                 ? '<img src="' + item.authorAvatar + '" alt="" style="width:100%;height:100%;object-fit:cover;">'
                 : '<div style="width:100%;height:100%;background:linear-gradient(135deg,#ff6b80,#ff2442);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:bold;">' + author.charAt(0) + '</div>';
             return '<a class="zhang-card" href="' + detailHref + item.id + '">' +
-                '<div class="zhang-card-img-wrapper"><img src="' + cover + '" alt="" onerror="this.style.display=\'none\';this.parentNode.style.background=\'linear-gradient(135deg,#ff6b8033,#ff244233)\';"></div>' +
+                '<div class="zhang-card-img-wrapper"><img src="' + cover + '" alt="" onerror="this.style.display=\'none\';this.parentNode.style.background=\'linear-gradient(135deg,#ff6b8033,#ff244233)\';" />' + overlayHtml + '</div>' +
                 '<div class="zhang-card-info">' +
                 '<div class="zhang-card-title">' + title + '</div>' +
                 '<div class="zhang-card-footer">' +

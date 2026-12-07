@@ -1,33 +1,33 @@
 {
-    "zhang_code": 200,
-    "zhang_msg": "success",
-    "zhang_data": {
-        "list": [
-            {
-                "id": 1,
-                "userName": "抓一只小蓝",
-                "userAvatar": "./img/10.png",
-                "lastMessage": "这件衣服有链接吗？",
-                "time": "14:20",
-                "active": true
-            },
-            {
-                "id": 2,
-                "userName": "阿黛",
-                "userAvatar": "./img/7.png",
-                "lastMessage": "好的，谢谢啦~",
-                "time": "昨天",
-                "active": false
-            },
-            {
-                "id": 3,
-                "userName": "爱穿搭的喵",
-                "userAvatar": "./img/8.png",
-                "lastMessage": "[图片]",
-                "time": "星期一",
-                "active": false
-            }
-        ],
-        "total": 3
-    }
+  "zhang_code": 200,
+  "zhang_msg": "success",
+  "zhang_data": {
+    "list": [
+      {
+        "id": 1,
+        "userName": "抓一只小蓝",
+        "userAvatar": "/img/10.png",
+        "lastMessage": "这件衣服有链接吗？",
+        "time": "14:20",
+        "active": true
+      },
+      {
+        "id": 2,
+        "userName": "阿黛",
+        "userAvatar": "/img/7.png",
+        "lastMessage": "好的，谢谢啦~",
+        "time": "昨天",
+        "active": false
+      },
+      {
+        "id": 3,
+        "userName": "爱穿搭的喵",
+        "userAvatar": "/img/8.png",
+        "lastMessage": "[图片]",
+        "time": "星期一",
+        "active": false
+      }
+    ],
+    "total": 3
+  }
 }
