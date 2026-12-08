@@ -7,8 +7,22 @@
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
+const crypto = require('crypto');
 const PORT = 5500;
 const ROOT = __dirname;
+
+function zkyHashPassword(pwd) {
+    const salt = crypto.randomBytes(16).toString('base64');
+    const hash = crypto.pbkdf2Sync(pwd, salt, 100000, 64, 'sha256').toString('base64');
+    return salt + '$' + hash;
+}
+
+function zkyVerifyPassword(pwd, stored) {
+    if (!stored || stored.indexOf('$') === -1) return false;
+    const [salt, hash] = stored.split('$');
+    const input = crypto.pbkdf2Sync(pwd, salt, 100000, 64, 'sha256').toString('base64');
+    return crypto.timingSafeEqual(Buffer.from(hash), Buffer.from(input));
+}
 
 // ========== 智谱 AI 配置 ==========
 const ZHIPU = {
@@ -148,9 +162,10 @@ async function handleAPI(req, res, pathname, query) {
         const body = await readBody(req);
         const raw = readJSON('users.json');
         const users = raw && raw.zhang_data && raw.zhang_data.allUsers ? raw.zhang_data.allUsers : [];
-        const found = users.find(u => u.userName === body.username && u.password === body.password);
-        if (found) {
-            return sendJSON(res, 200, '登录成功', { token: 'zhang_token_' + Date.now(), user: found });
+        const found = users.find(u => u.userName === body.username);
+        if (found && zkyVerifyPassword(body.password, found.password)) {
+            const safeUser = { ...found }; delete safeUser.password;
+            return sendJSON(res, 200, '登录成功', { token: 'zhang_token_' + Date.now(), user: safeUser });
         }
         return sendJSON(res, 401, '用户名或密码错误', null);
     }
@@ -163,12 +178,13 @@ async function handleAPI(req, res, pathname, query) {
         if (users.find(u => u.userName === body.username)) {
             return sendJSON(res, 400, '用户名已被注册', null);
         }
-        const newUser = { id: 'user_' + Date.now(), userName: body.username, avatar: '', password: body.password };
+        const newUser = { id: 'user_' + Date.now(), userName: body.username, avatar: '', password: zkyHashPassword(body.password) };
         users.push(newUser);
         try {
             fs.writeFileSync(path.join(ROOT, 'data', 'users.json'), JSON.stringify(raw, null, 2), 'utf-8');
         } catch (e) { console.error('[register] write file error:', e); }
-        return sendJSON(res, 200, '注册成功', { token: 'zhang_token_' + Date.now(), user: newUser });
+        const safeUser = { ...newUser }; delete safeUser.password;
+        return sendJSON(res, 200, '注册成功', { token: 'zhang_token_' + Date.now(), user: safeUser });
     }
 
     // ========== 后台管理接口（统一校验 token） ==========
@@ -294,7 +310,7 @@ async function handleAPI(req, res, pathname, query) {
         const body = await readBody(req);
         const raw = readJSON('users.json');
         if (raw.zhang_data.allUsers.find(u => u.userName === body.username)) return sendJSON(res, 400, '用户名已存在', null);
-        const newUser = { id: 'user_' + Date.now(), userName: body.username, avatar: body.avatar || '', password: body.password || '123456' };
+        const newUser = { id: 'user_' + Date.now(), userName: body.username, avatar: body.avatar || '', password: zkyHashPassword(body.password || '123456') };
         raw.zhang_data.allUsers.push(newUser);
         fs.writeFileSync(path.join(ROOT, 'data', 'users.json'), JSON.stringify(raw, null, 2), 'utf-8');
         return sendJSON(res, 200, '新增成功', null);
