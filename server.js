@@ -30,7 +30,13 @@ const pool = mysql.createPool(DB_CONFIG);
 const app = express();
 app.use(cors());
 app.use(express.json({ limit: '10mb' }));
-app.use(express.static(ROOT));
+app.use(express.static(ROOT, { etag: false, lastModified: false, cacheControl: false }));
+app.use(function (req, res, next) {
+  if (req.url.match(/\.(css|js|html)$/)) {
+    res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
+  }
+  next();
+});
 
 // ========== 密码加密 ==========
 function zkyHashPassword(pwd) {
