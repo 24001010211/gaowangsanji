@@ -4,16 +4,17 @@
 - 姓名：张凯悦
 - 学号：24001010211
 - 选题：模仿小红书（移动端/PC端二选一：PC端）
-- 后端路径：路径C（本地JSON / mock）
-- 后端服务：Node.js 原生 http 模块（server.js，端口 5500）
+- 后端路径：路径A（Express + MySQL 8.4）
+- 后端服务：Express（server.js，端口 5500） + MySQL 8.4 数据库（xiaohongshu，root/root@localhost:3306）
 
 ## 技术栈
 - HTML5 + CSS3 + 原生 JavaScript (ES6+)
 - Flex / Grid 布局
 - Fetch API 异步请求
 - Canvas / CSS 动画
-- 本地 JSON 模拟接口（路径 C）
-- Node.js 原生 crypto 模块（PBKDF2 密码加密）
+- **Express 4** Web 框架
+- **MySQL 8.4** 数据库（mysql2/promise 驱动）
+- **Node.js 原生 crypto** 模块（PBKDF2 密码加密）
 
 ## 命名规范
 - 类名前缀：`Zhang` 开头（如 `ZhangCard`, `ZhangSidebar`）
@@ -26,13 +27,15 @@
 ## 目录结构
 ```
 ├── index.html              # 首页入口（侧边栏 + 瀑布流 + Canvas粒子动画）
-├── server.js               # Node.js 静态文件服务器 + Mock API + AI 代理
+├── server.js               # Express + MySQL 后端（路由 + 鉴权 + AI代理）
+├── package.json            # 依赖：express / mysql2 / cors
+├── migrate.js              # 数据迁移脚本（data/*.json → MySQL xiaohongshu）
 ├── README.md               # 项目说明（运行步骤、技术栈、亮点）
 ├── AGENTS.md               # 本文件（项目规则）
 ├── .gitignore              # Git 忽略规则
 ├── 211-zky-prompt.md       # 提示词记录（12条）
 ├── 211-zky-interface.md    # 接口文档（20个API完整说明）
-├── 211-zky-database.md     # 数据库文档（JSON结构说明）
+├── 211-zky-database.md     # 数据库文档（MySQL 建表 + 字段说明）
 │
 ├── css/                    # 样式文件（12个）
 │   ├── common.css          #   公共：reset、侧边栏、底部导航、卡片、tab
@@ -78,7 +81,7 @@
 │   ├── register.html       #   注册页
 │   └── detail.html         #   笔记详情页
 │
-├── data/                   # 模拟接口数据（7个JSON）
+├── data/                   # 原始 JSON 数据（已迁移到 MySQL，保留作备份/参考）
 │   ├── notes.json          #   首页笔记（10条，id 1-10）
 │   ├── red-notes.json      #   RED购物笔记（10条，id 101-110）
 │   ├── lives.json          #   直播列表（10条）
@@ -146,7 +149,14 @@
 
 ## 本地运行
 ```bash
-cd d:\高级网页设计三级项目
+# 前置条件：MySQL 8.4 已启动，root/root
+# 1. 安装依赖（首次运行）
+node "D:\课程文件代码\高级网页设计软件\node_modules\npm\bin\npm-cli.js" install --registry https://registry.npmmirror.com
+
+# 2. 初始化数据库（首次运行）
+node migrate.js
+
+# 3. 启动服务
 node server.js
 # 打开 http://localhost:5500/
 # 测试账号：zhangkaiyue / 123456
