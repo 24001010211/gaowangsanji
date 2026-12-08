@@ -27,19 +27,19 @@
 ## 目录结构
 ```
 ├── index.html              # 首页入口（侧边栏 + 瀑布流 + Canvas粒子动画）
-├── server.js               # Express + MySQL 后端（路由 + 鉴权 + AI代理）
+├── server.js               # Express + MySQL 后端（路由 + 鉴权 + AI代理 + 静态缓存禁用）
 ├── package.json            # 依赖：express / mysql2 / cors
 ├── migrate.js              # 数据迁移脚本（data/*.json → MySQL xiaohongshu）
 ├── README.md               # 项目说明（运行步骤、技术栈、亮点）
 ├── AGENTS.md               # 本文件（项目规则）
 ├── .gitignore              # Git 忽略规则
-├── 211-zky-prompt.md       # 提示词记录（12条）
+├── 211-zky-prompt.md       # 提示词记录（17条）
 ├── 211-zky-interface.md    # 接口文档（20个API完整说明）
 ├── 211-zky-database.md     # 数据库文档（MySQL 建表 + 字段说明）
 │
 ├── css/                    # 样式文件（12个）
-│   ├── common.css          #   公共：reset、侧边栏、底部导航、卡片、tab
-│   ├── zhangkaiyue.css     #   主样式：变量、动画、点点AI、后台
+│   ├── common.css          #   公共：reset、侧边栏、卡片、tab
+│   ├── zhangkaiyue.css     #   主样式：变量、动画、点点AI、后台（合并版，含 common.css 内容）
 │   ├── home.css            #   首页专属
 │   ├── red.css             #   RED/购物页
 │   ├── live.css            #   直播页
@@ -110,21 +110,21 @@
 | 11 | pages/diandian.html | — | AI对话（打字机、思考动画、快捷提问、历史记录） |
 | 12 | pages/admin.html | — | 后台管理（登录 + 仪表盘 + 笔记/用户/分类CRUD + ECharts图表） |
 
-## 接口清单（共20个，路径C本地JSON）
+## 接口清单（共20个，Express + MySQL 8.4）
 
 ### 前台接口（11个，无需登录）
 | 接口 | 方法 | 数据来源 | 说明 |
 |------|------|----------|------|
-| /api/notes | GET | data/notes.json | 笔记列表（支持category/keyword筛选） |
-| /api/notes/detail | GET | data/note-detail.json | 笔记详情（按id匹配） |
-| /api/search | GET | data/notes.json 过滤 | 关键词搜索 |
-| /api/red/notes | GET | data/red-notes.json | RED购物笔记 |
-| /api/lives | GET | data/lives.json | 直播列表 |
-| /api/notifications | GET | data/notifications.json | 通知列表（comment/like/follow三组） |
-| /api/messages | GET | data/messages.json | 消息列表 |
-| /api/users | GET | data/users.json | 用户信息 |
-| /api/login | POST | data/users.json | 登录校验（PBKDF2加密比对） |
-| /api/register | POST | data/users.json | 注册（密码自动加密存储） |
+| /api/notes | GET | MySQL `notes` 表 | 笔记列表（支持category/keyword筛选） |
+| /api/notes/detail | GET | `notes`+`note_details` 联合 | 笔记详情（按id匹配） |
+| /api/search | GET | `notes` 表过滤 | 关键词搜索 |
+| /api/red/notes | GET | `red_notes` 表 | RED购物笔记 |
+| /api/lives | GET | `lives` 表 | 直播列表 |
+| /api/notifications | GET | `notifications` 表 | 通知列表（comment/like/follow三组） |
+| /api/messages | GET | `messages` 表 | 消息列表 |
+| /api/users | GET | `users` 表 | 用户信息（剔除password） |
+| /api/login | POST | `users` 表 | 登录校验（PBKDF2加密比对） |
+| /api/register | POST | `users` 表 | 注册（密码自动加密存储） |
 | /api/ai/chat | POST | 代理智谱AI | 点点AI对话（后端代理转发，密钥安全） |
 
 ### 后台管理接口（9个，需 token 鉴权）

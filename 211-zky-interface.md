@@ -259,11 +259,17 @@
 - **请求体**：
 ```json
 {
-  "messages": [
-    { "role": "user", "content": "推荐几套秋冬穿搭" }
+  "message": "推荐几套秋冬穿搭",
+  "history": [
+    { "role": "user", "content": "你好" },
+    { "role": "assistant", "content": "嗨！我是点点..." }
   ]
 }
 ```
+| 字段 | 类型 | 必填 | 说明 |
+|------|------|------|------|
+| message | string | ✅ | 用户当前输入的消息文本 |
+| history | array | ❌ | 历史对话记录（最近 10 条），格式 `[{role, content}]` |
 - **响应示例**：
 ```json
 {
@@ -275,7 +281,10 @@
   }
 }
 ```
-- **说明**：后端代理转发至智谱 AI ChatGLM 接口，API Key 仅存在于 server.js，前端无法获取。
+- **说明**：
+  - 后端自动注入 system prompt（角色：点点，小红书 AI 助手）
+  - API Key 仅存在于 server.js，前端无法获取
+  - 历史记录自动切片 `slice(-10)`，防止超限
 
 ---
 

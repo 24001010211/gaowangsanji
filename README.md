@@ -38,7 +38,7 @@
 ```
 zhangred/
 ├── index.html              # 首页入口
-├── server.js               # Express + MySQL 后端（路由 + 鉴权 + AI 代理）
+├── server.js               # Express + MySQL 后端（路由 + 鉴权 + AI 代理 + 静态缓存禁用）
 ├── package.json            # 依赖：express / mysql2 / cors
 ├── migrate.js              # 数据迁移脚本（data/*.json → MySQL xiaohongshu）
 ├── AGENTS.md               # 项目规则（命名/目录/接口）
@@ -48,8 +48,8 @@ zhangred/
 ├── 211-zky-prompt.md       # 提示词记录
 │
 ├── css/                    # 样式文件（12 个）
-│   ├── common.css          #   公共样式：reset、侧边栏、底部导航、卡片、tab
-│   ├── zhangkaiyue.css     #   主样式：变量、动画、点点AI、后台
+│   ├── common.css          #   公共样式：reset、侧边栏、卡片、tab
+│   ├── zhangkaiyue.css     #   主样式：变量、动画、点点AI、后台（合并版，含 common.css 内容）
 │   ├── home.css            #   首页专属
 │   ├── red.css             #   RED/购物页
 │   ├── live.css            #   直播页
