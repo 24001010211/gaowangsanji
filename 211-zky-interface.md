@@ -1,7 +1,7 @@
 # 211-zky 接口文档
 
 **作者**：张凯悦  学号：24001010211  日期：2026-12-08  
-**后端**：Node.js 原生 http 模块 + 本地 JSON Mock（路径 C）  
+**后端**：Express 4 + MySQL 8.4（路径 A），数据库 `xiaohongshu`（root/root@localhost:3306）  
 **基础地址**：`http://localhost:5500`  
 **统一响应格式**：
 ```json
