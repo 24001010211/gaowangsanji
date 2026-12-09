@@ -23,6 +23,7 @@ const DB_CONFIG = {
   waitForConnections: true,
   connectionLimit: 10,
   charset: 'utf8mb4',
+  allowPublicKeyRetrieval: true,
 };
 
 const pool = mysql.createPool(DB_CONFIG);
